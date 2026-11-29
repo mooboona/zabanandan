@@ -1,0 +1,196 @@
+// Zabandan (زبان‌دان) — multilingual language-learning platform
+// NOTE: SQLite does not support Prisma enums -> status/kind fields are Strings.
+// Allowed values are documented per field and enforced in application code (zod).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ------------------------------ Accounts ------------------------------
+
+// Hard platform cap on users (spec 7B): enforced in registration API,
+// default 10, configurable by admin via AdminConfig 'userCap'.
+model User {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  displayName  String?
+  avatarKey    String? // built-in avatar id (no uploads in v1, spec 16)
+  role         String   @default("USER") // USER | ADMIN
+  status       String   @default("ACTIVE") // ACTIVE | DISABLED | DELETED
+  // Passwordless auth (spec 22): unique recovery code, scrypt-hashed. Never logged, never shown to admins.
+  recoveryHash String
+  // Preferences (spec 5, 18)
+  uiLang       String   @default("fa") // fa | en  (extensible)
+  theme        String   @default("system") // light | dark | system
+  textSize     String   @default("medium") // small | medium | large
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  sessions      Session[]
+  languages     UserLanguage[]
+  certificates  Certificate[]
+}
+
+model Session {
+  id         String   @id @default(cuid())
+  userId     String
+  tokenHash  String   @unique // sha256(sessionToken) — raw token lives only in HttpOnly cookie
+  device     String? // short user-agent label
+  createdAt  DateTime @default(now())
+  lastSeenAt DateTime @default(now())
+  expiresAt  DateTime
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
+}
+
+// ------------------------- Language environments ----------------------
+
+// One independent learning environment per user per language (spec 4).
+model UserLanguage {
+  id            String   @id @default(cuid())
+  userId        String
+  langCode      String // fr | es | en | tr | ja | ar | zh | ru  (extensible)
+  status        String   @default("ACTIVE") // ACTIVE | PAUSED | REMOVED
+  placementDone Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  lessonProgress LessonProgress[]
+  exerciseAttempts ExerciseAttempt[]
+  errorNotes    ErrorNote[]
+  vocabCards    VocabCard[]
+  testAttempts  TestAttempt[]
+  certificates  Certificate[]
+  activity      ActivityEvent[]
+
+  @@unique([userId, langCode])
+  @@index([userId, status])
+}
+
+// ----------------------------- Learning -------------------------------
+
+model LessonProgress {
+  id             String   @id @default(cuid())
+  userLanguageId String
+  lessonId       String // reference into versioned content files
+  status         String   @default("IN_PROGRESS") // IN_PROGRESS | COMPLETED | SKIPPED(mastery)
+  attempts       Int      @default(0)
+  lastScore      Int? // percent 0..100
+  completedAt    DateTime?
+  updatedAt      DateTime @updatedAt
+  userLanguage   UserLanguage @relation(fields: [userLanguageId], references: [id], onDelete: Cascade)
+  @@unique([userLanguageId, lessonId])
+  @@index([userLanguageId, status])
+}
+
+model ExerciseAttempt {
+  id             String   @id @default(cuid())
+  userLanguageId String
+  lessonId       String?
+  exerciseId     String
+  correct        Boolean
+  answer         String?
+  source         String   @default("LESSON") // LESSON | REVIEW | TEST | PRACTICE
+  createdAt      DateTime @default(now())
+  userLanguage   UserLanguage @relation(fields: [userLanguageId], references: [id], onDelete: Cascade)
+  @@index([userLanguageId, createdAt])
+}
+
+// Automatic error notebook (spec 7, 9): every wrong objective answer lands here.
+model ErrorNote {
+  id             String    @id @default(cuid())
+  userLanguageId String
+  exerciseId     String?
+  prompt         String
+  userAnswer     String
+  correctAnswer  String
+  explanation    String?
+  skill          String? // VOCABULARY | GRAMMAR | LISTENING | READING | WRITING
+  timesMissed    Int       @default(1)
+  resolved       Boolean   @default(false)
+  nextReviewAt   DateTime?
+  lastMissedAt   DateTime  @default(now())
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  userLanguage   UserLanguage @relation(fields: [userLanguageId], references: [id], onDelete: Cascade)
+  @@unique([userLanguageId, exerciseId])
+  @@index([userLanguageId, resolved, nextReviewAt])
+}
+
+// Flashcards + adaptive spaced repetition (spec 11). SM-2 style scheduling.
+model VocabCard {
+  id              String    @id @default(cuid())
+  userLanguageId  String
+  vocabId         String // reference into versioned content vocabulary
+  favorite        Boolean   @default(false) // favorites = vocabulary only (spec 12)
+  inReview        Boolean   @default(true) // part of SRS queue
+  reps            Int       @default(0)
+  lapses          Int       @default(0)
+  easiness        Float     @default(2.5)
+  intervalDays    Float     @default(0)
+  dueAt           DateTime  @default(now())
+  lastReviewedAt  DateTime?
+  sourceLessonId  String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  userLanguage    UserLanguage @relation(fields: [userLanguageId], references: [id], onDelete: Cascade)
+  @@unique([userLanguageId, vocabId])
+  @@index([userLanguageId, inReview, dueAt])
+}
+
+model TestAttempt {
+  id             String   @id @default(cuid())
+  userLanguageId String
+  kind           String // PLACEMENT | LEVEL | CHAPTER | SKILL
+  level          String? // CEFR A1..C2 | JLPT N5..N2 | HSK1..4
+  skill          String? // LISTENING | READING | WRITING | VOCABULARY | GRAMMAR
+  total          Int
+  correct        Int
+  scorePercent   Int
+  passed         Boolean
+  detail         String? // JSON breakdown per section/skill
+  createdAt      DateTime @default(now())
+  userLanguage   UserLanguage @relation(fields: [userLanguageId], references: [id], onDelete: Cascade)
+  @@index([userLanguageId, createdAt])
+}
+
+model Certificate {
+  id             String   @id @default(cuid())
+  userLanguageId String
+  userId         String
+  level          String
+  learnerName    String // snapshot of display name at issue time
+  serial         String   @unique // e.g. ZBD-FR-A1-XXXXXX
+  issuedAt       DateTime @default(now())
+  userLanguage   UserLanguage @relation(fields: [userLanguageId], references: [id], onDelete: Cascade)
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
+}
+
+// Activity log for real statistics only (spec 17) — never invented.
+model ActivityEvent {
+  id             String   @id @default(cuid())
+  userLanguageId String
+  kind           String // LESSON_STARTED | LESSON_COMPLETED | REVIEW_DONE | TEST_DONE | VOCAB_ADDED
+  minutes        Int? // optional active-time estimate
+  meta           String? // JSON (e.g. lessonId, score)
+  createdAt      DateTime @default(now())
+  userLanguage   UserLanguage @relation(fields: [userLanguageId], references: [id], onDelete: Cascade)
+  @@index([userLanguageId, createdAt])
+}
+
+// ------------------------------- Admin --------------------------------
+
+// Global website settings managed in the admin panel (spec 24).
+// Keys: brandName, registrationEnabled, userCap, announcement ...
+model AdminConfig {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}

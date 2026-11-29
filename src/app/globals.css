@@ -1,0 +1,196 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-vazir), ui-sans-serif, system-ui, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* Zabandan palette: warm cream/off-white, navy ink, muted sage accents (spec 18) */
+:root {
+  --radius: 0.75rem;
+  --background: #faf7f0;
+  --foreground: #22304a;
+  --card: #ffffff;
+  --card-foreground: #22304a;
+  --popover: #ffffff;
+  --popover-foreground: #22304a;
+  --primary: #2f4b6e;
+  --primary-foreground: #f8fafc;
+  --secondary: #edf2ec;
+  --secondary-foreground: #24384f;
+  --muted: #f2eee3;
+  --muted-foreground: #6d7583;
+  --accent: #ddeae0;
+  --accent-foreground: #1f3d2e;
+  --destructive: #b4483c;
+  --destructive-foreground: #fdf6f5;
+  --border: #e6e0d1;
+  --input: #e6e0d1;
+  --ring: #7fa08c;
+  --chart-1: #2f4b6e;
+  --chart-2: #7fa08c;
+  --chart-3: #5e8b7e;
+  --chart-4: #c06e52;
+  --chart-5: #c9a227;
+  --sidebar: #f4f0e6;
+  --sidebar-foreground: #22304a;
+  --sidebar-primary: #2f4b6e;
+  --sidebar-primary-foreground: #f8fafc;
+  --sidebar-accent: #ddeae0;
+  --sidebar-accent-foreground: #1f3d2e;
+  --sidebar-border: #e6e0d1;
+  --sidebar-ring: #7fa08c;
+}
+
+.dark {
+  --background: #14171c;
+  --foreground: #e8e5dd;
+  --card: #1b1f26;
+  --card-foreground: #e8e5dd;
+  --popover: #1b1f26;
+  --popover-foreground: #e8e5dd;
+  --primary: #9ec3ae;
+  --primary-foreground: #10201a;
+  --secondary: #232932;
+  --secondary-foreground: #d7d4cb;
+  --muted: #20252d;
+  --muted-foreground: #98a1ab;
+  --accent: #243038;
+  --accent-foreground: #cfe3d6;
+  --destructive: #c96a5d;
+  --destructive-foreground: #fff5f4;
+  --border: #2a313b;
+  --input: #2a313b;
+  --ring: #5e8b7e;
+  --chart-1: #9ec3ae;
+  --chart-2: #7fa08c;
+  --chart-3: #c9b26b;
+  --chart-4: #c98867;
+  --chart-5: #8ea9c9;
+  --sidebar: #171b21;
+  --sidebar-foreground: #e8e5dd;
+  --sidebar-primary: #9ec3ae;
+  --sidebar-primary-foreground: #10201a;
+  --sidebar-accent: #243038;
+  --sidebar-accent-foreground: #cfe3d6;
+  --sidebar-border: #2a313b;
+  --sidebar-ring: #5e8b7e;
+}
+
+/* user-adjustable text size (spec 18) */
+html[data-text-size="small"] { font-size: 14px; }
+html[data-text-size="medium"] { font-size: 16px; }
+html[data-text-size="large"] { font-size: 18px; }
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    /* Persian-first font stack; CJK/Arabic fall through to good system fonts */
+    font-family: var(--font-vazir), "Vazirmatn", ui-sans-serif, system-ui, -apple-system,
+      "Segoe UI", Roboto, "Noto Sans Arabic", "Noto Sans JP", "Yu Gothic", "Hiragino Kaku Gothic ProN",
+      "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    min-height: 100dvh;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--ring) 30%, transparent);
+  }
+}
+
+/* target-language typography helpers */
+.font-ja {
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans JP", system-ui, sans-serif;
+}
+.font-zh {
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+}
+.font-ar {
+  font-family: var(--font-vazir), "Noto Naskh Arabic", "Amiri", "Traditional Arabic", serif;
+}
+
+/* refined scrollbar (long lists) */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--muted-foreground) 35%, transparent);
+  border-radius: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* subtle entrance for lesson/flashcard steps */
+@keyframes zbd-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.zbd-fade {
+  animation: zbd-fade-up 0.25s ease-out;
+}
+
+/* flashcard flip */
+.zbd-card-scene {
+  perspective: 1200px;
+}
+.zbd-card-inner {
+  transition: transform 0.35s ease;
+  transform-style: preserve-3d;
+}
+.zbd-card-inner.flipped {
+  transform: rotateY(180deg);
+}
+.zbd-card-face {
+  backface-visibility: hidden;
+}
+.zbd-card-face-back {
+  transform: rotateY(180deg);
+}

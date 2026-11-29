@@ -1,0 +1,117 @@
+# PROJECT_STATUS.md — Zabandan (زبان‌دان)
+
+> Multilingual language-learning platform — master spec: `upload/Pasted Content_1795898072875.txt`
+> This file is the source of truth for development continuity (spec section 33).
+> Persian summary for the owner is at the bottom. Secrets are NEVER recorded here.
+
+---
+
+## Summary in Persian (خلاصه برای مالک)
+
+وضعیت فعلی: به درخواست مالک، تلفظ صوتی برای همه‌ی درس‌ها اضافه شد — هر واژه و جمله‌ی هدف در درس (مثال‌ها، دیالوگ‌ها، بخش تلفظ، کارت‌های مرور، واژه‌نامه و دیالوگ جزئیات واژه) یک دکمه‌ی بلندگو دارد و تلفظ واقعی پخش می‌شود. صدا برای هر ۸ زبان تولید و تأیید شد و روی دیسک کش می‌شود (پخش تکراری فوری؛ با سرویس‌ورکر حتی آفلاین هم بعد از اولین بار کار می‌کند). در همین مسیر دو باگ واقعی پیدا و رفع شد: (۱) متن‌هایی مثل «know → «ناو»» کامل برای صدا فرستاده می‌شد که بخش فارسی را خراب می‌کرد — حالا فقط بخش زبان مقصد خوانده می‌شود؛ (۲) صف مرور با fetch بدون توکن، در محیط پیش‌نمایش (بدون کوکی) به‌اشتباه خالی نشان داده می‌شد — اصلاح شد. همچنین اسکرول بعد از هر جابه‌جایی به بالای صفحه برمی‌گردد تا محتوا زیر هدر چسبان پنهان نشود.
+
+---
+
+## Current Phase
+
+Pronunciation audio shipped (owner request): /api/tts + SpeakButton across lesson/review/dictionary, verified per-language and in-browser. 3 fixes landed during testing (mixed-text TTS, raw-fetch review queue in iframe, scroll reset). Next: GitHub push of the milestone, then remaining roadmap.
+
+## Completed
+
+- [x] Spec analysis; credentials stored ONLY in `.env` (never in source/git/logs).
+- [x] Telegram delivery TESTED (HTTP 200 ok:true); GitHub token verified (`token` scheme); private repo `github.com/mooboona/zabanandan` created.
+- [x] Reporting limitation honestly disclosed: environment scheduler caps at ~3 runs/day, NOT hourly (owner informed). Fallback: this file + report on resume.
+- [x] Prisma/SQLite schema: User, Session, UserLanguage, LessonProgress, ExerciseAttempt, ErrorNote, VocabCard, TestAttempt, Certificate, ActivityEvent, AdminConfig. (No Lesson/Exercise tables by design — content ships in code.)
+- [x] Auth (spec 22/23): passwordless register, scrypt-hashed recovery code, 60-day sessions, registration cap (userCap=10) + admin toggle.
+- [x] Dual-mode session auth (fix 1): token returned by register/recover/bootstrap, kept in localStorage, sent as `Authorization: Bearer`; cookie kept as fallback. Root cause: preview iframe blocks third-party cookies.
+- [x] Service worker v2 (fix 2, 2026-11-29): v1 used cache-first for navigations → stale old app code kept serving after deploys (owner-visible bug #2). Now: network-first navigations, cache-first only for content-hashed `/_next/static` + `/icons`, versioned caches purged on activate, SKIP_WAITING handler. Verified by poisoning the cache and confirming fresh HTML served.
+- [x] Global 401 handler (fix 3): protected-call 401 → clear token + Persian "نشست منقضی شد" toast + back to welcome (no more generic error). Offline sync queue now also carries the Bearer token.
+- [x] Content EXPANDED to 240 lessons (spec-miscount corrected honestly: was 69, previously misreported as 240): 8 languages × 30 A1 lessons, 7 new modules each (family, home, food, shopping, weather, past, plans), ~850 new vocab, ~700 new exercises, all `promptFa`/`explanationFa` in Persian. Validator: `bun scripts/validate-content.ts` — all 8 OK; tsc clean for src/.
+- [x] Browser end-to-end verification round 2: fresh register → enroll → new-module lesson open → exercises graded → lesson COMPLETED in DB + 6 SRS cards → zero unexpected 4xx/5xx.
+- [x] Test users cleaned up afterwards (owner accounts `mobi`, `sara_test` untouched).
+- [x] Progress persistence verified end-to-end (owner request): register → enroll fr → complete lesson 1 in browser → DB rows confirmed (LessonProgress COMPLETED score 100, 3 VocabCards due, LESSON_COMPLETED event, 3 ExerciseAttempts) → reload → lesson card shows check + «مرور درس» + progress 1/30. Session survives reload.
+- [x] SRS verified end-to-end: reviewed 3 cards with Good/Easy/Hard → DB shows SM-2 exactly (ef 2.50/2.60/2.36, iv 1d/1d/12h), REVIEW_DONE events logged, dashboard due count drops to 0.
+- [x] Placement test verified end-to-end in browser (6 items, 83% passed) → TestAttempt row + placementDone=true.
+- [x] A1 level exam certificate issuance verified (API, same TestRunner): 90% → serial ZBD-FR-A1-58DD99.
+- [x] Fix 4 (2026-11-29): ExerciseCard in LessonPlayer had no `key` → component state (checked/choice) leaked from exercise N to N+1: next exercise appeared pre-answered and unanswerable. Added `key={exercise.id}` (TestRunner already had it). Verified in browser: exercise 2 renders fresh.
+- [x] Fix 5 (2026-11-29): SW v2 cached Turbopack DEV chunks (stable URLs, changing content) cache-first → stale app code after reloads for SW-controlled clients. SW v3: cache-first ONLY for genuinely immutable URLs (hashed prod `/_next/static` names, `/media/`, `/icons/`); dev chunks (`._.js`) and everything else network-first. Caches bumped to -v3 (purged on activate). Root-caused via live browser (old bundle kept running after edits).
+- [x] Fix 6 (2026-11-29): dashboard streak was a hardcoded static line. Now real: server computes consecutive LOCAL calendar days from ActivityEvents using the client's tz offset (`?tz=` — Tehran +3:30 verified: same session counts 1 day in Tehran, 2 on UTC calendar — both honest). Flame icon + «زنجیره‌ی یادگیری: N روز».
+- [x] Fix 7 (2026-11-29): PWA install banner re-appeared after every reload. Dismissal (بعداً/بستن) now remembered 3 days in localStorage. Verified: close → timestamp stored → reload → banner stays hidden.
+- [x] Fix 8 (2026-11-29, owner-requested full checkup): PWA install banner (`fixed bottom-4`) covered the lesson player's قبلی/ادامه buttons — browser reproduced (click rejected: "covered by div.fixed.bottom-4"). Banner moved from fixed overlay to an in-flow flex child between `<main>` and `<footer>` (mx-4 / sm:ms-auto). Re-verified in browser: banner visible AND lesson nav clickable on desktop + mobile (390×844) screenshots. Overlap bug class eliminated.
+- [x] Full checkup (2026-11-29, owner request «چکاپ کامل»): content validator 8/8 OK (240 lessons); tsc + eslint clean; DB state sane; API script `scripts/api-checkup.ts` 47/47 PASS (auth incl. invalid-token/boot patterns, enroll + duplicates + unknown lang, content ×8, progress write/read, DB rows, SRS due/grade/SM-2, stats, placement + placementDone, A1 cert serial, certificates list, vocab favorite, exercise attempt + error note, unknown-exercise 404, admin guards 403, logout + token death, cascade cleanup); browser E2E from fresh account: register → recovery code → dashboard → add English → course env (30 lessons, 7 tabs) → lesson 1 starts correctly (explain/tip steps render Persian) → 3 exercises «درست!» → completion summary + next-lesson suggestion → completed state in list → RELOAD → session + COMPLETED + «مرور کن (5)» persist → SRS review UI (flip + 4 grades, count 5→4) → dictionary/errors/tests/culture/report tabs all render (report chart axis labels are by-design, not data leak).
+- [x] Pronunciation audio (2026-11-29, owner request): `/api/tts?lang&text` (authenticated, validated, content-addressed disk cache in `db/tts-cache/`) using z-ai-web-dev-sdk TTS (backend only). VERIFIED: all 8 languages return valid 24 kHz WAV (RIFF checked, sane durations 0.6–3.2 s); mp3 rejected by live API (error 1214) → wav only, documented; cache hit ~15 ms vs ~1 s synth; 401/400 guards; second identical request never re-synthesizes. Voices per language (en=jam, fr/ar/ru=kazi, es/tr=douji, ja/zh=tongtong). SpeakButton (blob cache, busy/playing states, throttled failure toast, stopPropagation) integrated in: lesson explain examples, dialogue lines, pronunciation items, review flashcard front, dictionary rows + detail dialog. SW v4: `/api/tts` cache-first (immutable URLs) → offline replay after first listen. Fixed during testing: (9) mixed-text lines like «know → «ناو»» sent whole to TTS — arrow-suffix stripped client-side, verified `text=know` over the wire; (10) ReviewSession raw fetch without Bearer → review queue falsely empty in cookie-blocked preview — now via api client; (11) SPA view swaps kept stale scroll → content hidden behind sticky header — scroll reset on view change; header MicOff icon (no-audio era) replaced with Type, pronunciation notice text updated honestly.
+
+## Incomplete / Not Started
+
+- [ ] Deployment to external hosting (owner decision documented in DEPLOYMENT.md when written).
+- [ ] GitHub push of current verified milestone (repo exists; push pending).
+- [ ] A2+ levels, tutor audio (spec 8: v1 ships without audio), admin panel polish if gaps found.
+- [ ] Owner-requested scope for remaining Phase 3 items (ask on next contact).
+
+## Known Bugs
+
+None known. Fixed so far: (1) enroll 401 in preview iframe — dual-mode auth; (2) stale service worker serving old app code (navigation-level) — SW v2 network-first; (3) generic error on dead session — global 401 handler; (4) exercise state leaking to next exercise in lessons — key added; (5) SW caching dev chunks (chunk-level staleness) — SW v3 immutable-only cache-first; (6) fake streak line — real tz-aware streak from ActivityEvents; (7) install banner nagging after every reload — 3-day dismissal memory; (8) install banner covering lesson nav buttons — banner now in-flow, cannot overlap content; (9) TTS spoke Persian gloss inside mixed example lines — arrow suffix stripped; (10) review queue falsely empty in cookie-blocked environments — ReviewSession now uses Bearer api client; (11) stale scroll after SPA navigation hid content behind sticky header — scroll reset on view change.
+
+Honest note on TTS quality: audio is real speech in all 8 languages and plays correctly (verified programmatically); pronunciation QUALITY per language (accents) could not be ear-checked by the assistant — ASR round-trip on fr suggested phonetically plausible output, ASR on ja/ar was inconclusive (ASR model is Chinese-biased). Owner should spot-check a few words per language; voices are switchable per language in one line (`VOICE_BY_LANG` in `src/lib/server/tts.ts`). The TTS upstream API rate-limits rapid bursts; failures surface a throttled toast and self-heal via cache.
+
+## Latest Successful Tests
+
+| Test | Expected | Actual | Pass/Fail |
+|---|---|---|---|
+| Browser: complete lesson 1 (fr) → DB rows | COMPLETED + cards + events | COMPLETED score 100, 3 cards, 2 events | PASS |
+| Reload after lesson → list state | lesson shows completed, 1/30 | check icon + «مرور درس» + 1/30 | PASS |
+| Exercise N → N+1 transition (after fix) | fresh exercise card | fresh, answerable | PASS |
+| SRS review 3 cards (Good/Easy/Hard) → DB | SM-2 exact | ef 2.50/2.60/2.36, iv 1/1/0.5d | PASS |
+| Dashboard stats after activity | honest numbers | due 0, 1 min, 3 words, 1 lesson | PASS |
+| Placement test 6 items in browser | submit → TestAttempt | 83% passed, placementDone=true | PASS |
+| A1 exam pass → certificate | serial issued | ZBD-FR-A1-58DD99 | PASS |
+| Streak with tz=-210 (Tehran) vs tz=0 | 1 vs 2 | 1 vs 2 | PASS |
+| Install banner: close → reload | stays hidden 3 days | stays hidden | PASS |
+| SW v3: new code after reload | fresh bundle | fresh bundle | PASS |
+| Checkup API script (post fix 8) | 47/47 | 47 PASS / 0 FAIL | PASS |
+| Browser: fresh account → lesson 1 start→complete | all steps render+grade | 3× «درست!», summary shown | PASS |
+| Browser: reload → progress + session persist | COMPLETED + 5 cards | COMPLETED + «مرور کن (5)» | PASS |
+| Browser: SRS UI review (flip + grade) | count drops | 5 → 4 | PASS |
+| Browser: 7 tabs render | no errors | all render, zero console errors | PASS |
+| Fix 8: banner visible + «ادامه» clickable | no overlap | click OK desktop + mobile | PASS |
+| TTS: 8 languages valid WAV (RIFF+dur) | all OK | 8/8 OK (0.6–3.2 s) | PASS |
+| TTS: cache hit vs synth | much faster | 15 ms vs 1.0 s | PASS |
+| TTS: auth/validation guards | 401/400 | 401 no-auth, 400 bad-lang/empty/long | PASS |
+| Browser: lesson speaker plays real audio | plays to end | duration 0.7–1.0 s, currentTime=duration | PASS |
+| Browser: mixed line sends clean text | target only | wire shows text=know | PASS |
+| Browser: review flashcard speaker | plays, no flip | plays; card stays on front | PASS |
+| Browser: dictionary speaker + detail dialog | plays | 0.9 s full playback | PASS |
+| Review queue in no-cookie session (fix 10) | cards visible | card visible after fix | PASS |
+| tsc --noEmit (src/) + eslint | clean | clean | PASS |
+| API regression after audio work | 47/47 | 47 PASS / 0 FAIL | PASS |
+| Browser console + server log | zero unexpected errors | zero (4xx only negative tests) | PASS |
+
+## Current Technical Decisions
+
+- Stack: Next.js 16 (App Router) + TypeScript + Tailwind 4 + shadcn/ui + Prisma/SQLite.
+- Entire user-facing app is a client-side SPA inside `/` (sandbox exposes only `/`); APIs under `/api/*`.
+- Session token: httpOnly cookie (SameSite=Lax) + localStorage `zbd_token` + `Authorization: Bearer` header. Both map to the same DB Session row. Needed because preview iframes block third-party cookies.
+- Content lives in code (`src/content/*.ts`), versioned with the app (offline-friendly).
+
+## Repository Status
+
+- Remote: `github.com/mooboona/zabanandan` (private). Push of current milestone pending.
+
+## Deployment Status
+
+- Not deployed externally yet. Preview panel only. Final report (spec 30B) will include the 12 required items once a verified deployable milestone exists.
+
+## Required External Actions (no secrets)
+
+- Owner: if the old tab still shows the error, refresh once and sign in via recovery code if needed.
+
+## Exact Next Development Tasks
+
+1. Push verified milestone (audio + fixes) to GitHub — in progress this round.
+2. Owner spot-checks pronunciation quality per language; switch voices via `VOICE_BY_LANG` if requested.
+3. Deployment decision + DEPLOYMENT.md.
+4. A2+ levels (large content phase) on owner go-ahead.
+
+## Last Report
+
+2026-11-29 (4) — Owner asked for lesson-wide pronunciation audio, then the next phase. Shipped /api/tts + SpeakButton everywhere words appear; verified all 8 languages + real in-browser playback. 3 more bugs found & fixed en route (mixed-text TTS, iframe review queue, scroll reset). Test accounts cleaned; 47/47 API regression PASS. Report sent in Persian (Telegram, OK).
