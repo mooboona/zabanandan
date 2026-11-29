@@ -1,8 +1,9 @@
-// French content — A1 path (verified beginner content) + A2 path (fr-a2.ts, merged below).
-// Levels B1+ are declared honestly as NOT yet available (spec 4).
+// French content — A1 path + A2 path (fr-a2.ts) + B1 path (fr-b1.ts), all merged below.
+// Levels B2+ are declared honestly as NOT yet available (spec 4).
 // No audio assets exist in v1 → written pronunciation guidance only (spec 8).
 import type { LanguageContent } from "@/lib/content/types";
 import { a2Vocab, a2Modules, a2Lessons, a2Dialogues, a2Culture, a2LevelExam } from "./fr-a2";
+import { b1Vocab, b1Modules, b1Lessons, b1Dialogues, b1Culture, b1LevelExam } from "./fr-b1";
 
 const content: LanguageContent = {
   meta: {
@@ -16,7 +17,7 @@ const content: LanguageContent = {
     levels: [
       { id: "A1", label: { fa: "مبتدی (A1)", en: "Beginner (A1)" }, available: true },
       { id: "A2", label: { fa: "پیش‌متوسط (A2)", en: "Elementary (A2)" }, available: true },
-      { id: "B1", label: { fa: "متوسط (B1)", en: "Intermediate (B1)" }, available: false },
+      { id: "B1", label: { fa: "متوسط (B1)", en: "Intermediate (B1)" }, available: true },
       { id: "B2", label: { fa: "متوسط پیشرفته (B2)", en: "Upper-intermediate (B2)" }, available: false },
     ],
     tutor: {
@@ -30,6 +31,9 @@ const content: LanguageContent = {
   vocab: [
     // ---- A2 vocabulary (fr-a2.ts) ----
     ...a2Vocab,
+
+    // ---- B1 vocabulary (fr-b1.ts) ----
+    ...b1Vocab,
 
     // ---- A1 vocabulary ----
     { id: "fr-a1-w001", term: "bonjour", meaningFa: "سلام (در طول روز)", pronunciation: "[bɔ̃ʒuʁ] بونژور", pos: "interj", level: "A1", topic: "greetings", example: { text: "Bonjour, madame !", fa: "سلام خانم!" } },
@@ -308,6 +312,9 @@ const content: LanguageContent = {
 
     // ---- A2 modules (fr-a2.ts) ----
     ...a2Modules,
+
+    // ---- B1 modules (fr-b1.ts) ----
+    ...b1Modules,
   ],
 
   lessons: [
@@ -3238,6 +3245,9 @@ const content: LanguageContent = {
     },
     // ---- A2 lessons (fr-a2.ts) — appended AFTER A1 so «next lesson» flows A1 → A2 ----
     ...a2Lessons,
+
+    // ---- B1 lessons (fr-b1.ts) — appended AFTER A2 so the flow continues A2 → B1 ----
+    ...b1Lessons,
   ],
 
   dialogues: [
@@ -3285,6 +3295,9 @@ const content: LanguageContent = {
 
     // ---- A2 structured dialogues (fr-a2.ts) ----
     ...a2Dialogues,
+
+    // ---- B1 structured dialogues (fr-b1.ts) ----
+    ...b1Dialogues,
   ],
 
   dialogExercises: [],
@@ -3314,11 +3327,14 @@ const content: LanguageContent = {
 
     // ---- A2 culture notes (fr-a2.ts) ----
     ...a2Culture,
+
+    // ---- B1 culture notes (fr-b1.ts) ----
+    ...b1Culture,
   ],
 
   tests: {
     placement: {
-      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای A1 و A2 فرانسه فعال‌اند؛ اگر پاسخ‌ها آسان بود، می‌توانید درس‌ها را سریع‌تر و با تست تسلط رد کنید.",
+      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای A1، A2 و B1 فرانسه فعال‌اند؛ اگر پاسخ‌ها آسان بود، می‌توانید درس‌ها را سریع‌تر و با تست تسلط رد کنید.",
       items: [
         {
           kind: "multiple_choice",
@@ -3515,6 +3531,9 @@ const content: LanguageContent = {
 
       // ---- A2 level exam (fr-a2.ts) ----
       a2LevelExam,
+
+      // ---- B1 level exam (fr-b1.ts) ----
+      b1LevelExam,
     ],
   },
 };
