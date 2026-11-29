@@ -1,10 +1,11 @@
 // Chinese (Mandarin) content — HSK 1 path (verified beginner content) + HSK 2 path (zh-a2.ts, merged below).
-// Levels HSK 3–4 are declared honestly as NOT yet available (spec 4).
+// Level HSK 4 is declared honestly as NOT yet available (spec 4).
 // The curriculum follows the official HSK framework; level-1 vocabulary is drawn
 // from the HSK 2.0 Level-1 word list (150 words) — nothing beyond it is claimed.
 // No audio assets exist in v1 → pinyin with tone marks as written pronunciation guidance (spec 8).
 import type { LanguageContent } from "@/lib/content/types";
 import { a2Vocab, a2Modules, a2Lessons, a2Dialogues, a2Culture, a2LevelExam } from "./zh-a2";
+import { b1Vocab, b1Modules, b1Lessons, b1Dialogues, b1Culture, b1LevelExam } from "./zh-b1";
 
 const content: LanguageContent = {
   meta: {
@@ -18,7 +19,7 @@ const content: LanguageContent = {
     levels: [
       { id: "HSK1", label: { fa: "پایه (HSK 1)", en: "Beginner (HSK 1)" }, available: true },
       { id: "HSK2", label: { fa: "پایه‌ی بالاتر (HSK 2)", en: "Elementary (HSK 2)" }, available: true },
-      { id: "HSK3", label: { fa: "متوسط (HSK 3)", en: "Intermediate (HSK 3)" }, available: false },
+      { id: "HSK3", label: { fa: "متوسط (HSK 3)", en: "Intermediate (HSK 3)" }, available: true },
       { id: "HSK4", label: { fa: "متوسط پیشرفته (HSK 4)", en: "Upper-intermediate (HSK 4)" }, available: false },
     ],
     tutor: {
@@ -32,6 +33,9 @@ const content: LanguageContent = {
   vocab: [
     // ---- A2 vocabulary (zh-a2.ts) ----
     ...a2Vocab,
+
+    // ---- HSK 3 vocabulary (zh-b1.ts) ----
+    ...b1Vocab,
 
     // greetings & politeness
     { id: "zh-a1-w001", term: "你好", meaningFa: "سلام", pronunciation: "nǐ hǎo", pos: "interj", level: "HSK1", topic: "greetings", example: { text: "你好，李明！", fa: "سلام، لی مینگ!" } },
@@ -352,6 +356,9 @@ const content: LanguageContent = {
 
     // ---- A2 modules (zh-a2.ts) ----
     ...a2Modules,
+
+    // ---- HSK 3 modules (zh-b1.ts) ----
+    ...b1Modules,
   ],
 
   lessons: [
@@ -3657,6 +3664,9 @@ const content: LanguageContent = {
     },
     // ---- A2 lessons (zh-a2.ts) — appended AFTER A1 so «next lesson» flows A1 → A2 ----
     ...a2Lessons,
+
+    // ---- HSK 3 lessons (zh-b1.ts) — appended AFTER HSK 2 so the flow continues ----
+    ...b1Lessons,
   ],
 
   dialogues: [
@@ -3708,6 +3718,9 @@ const content: LanguageContent = {
 
     // ---- A2 structured dialogues (zh-a2.ts) ----
     ...a2Dialogues,
+
+    // ---- HSK 3 structured dialogues (zh-b1.ts) ----
+    ...b1Dialogues,
   ],
 
   dialogExercises: [],
@@ -3737,11 +3750,14 @@ const content: LanguageContent = {
 
     // ---- A2 culture notes (zh-a2.ts) ----
     ...a2Culture,
+
+    // ---- HSK 3 culture notes (zh-b1.ts) ----
+    ...b1Culture,
   ],
 
   tests: {
     placement: {
-      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای HSK 1 و HSK 2 چینی فعال‌اند؛ برنامه‌ی درسی زبان‌دان برای چینی بر چارچوب رسمی HSK استوار است و واژگان این سطح‌ها از دامنه‌ی فهرست‌های رسمی HSK انتخاب شده است — بیش از آن ادعا نمی‌کنیم. سطوح HSK 3 و HSK 4 پس از تکمیل و بازبینی محتوا، به‌ترتیب فعال خواهند شد.",
+      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای HSK 1، HSK 2 و HSK 3 چینی فعال‌اند؛ برنامه‌ی درسی زبان‌دان برای چینی بر چارچوب رسمی HSK استوار است و واژگانِ این مسیرها در دامنه‌ی فهرست‌های رسمی HSK انتخاب شده است — ادعای پوششِ کاملِ هیچ سطحی نمی‌کنیم. سطح HSK 4 پس از تکمیل و بازبینی محتوا فعال خواهد شد.",
       items: [
         {
           kind: "multiple_choice",
@@ -3938,6 +3954,9 @@ const content: LanguageContent = {
 
       // ---- A2 level exam (zh-a2.ts) ----
       a2LevelExam,
+
+      // ---- HSK 3 level exam (zh-b1.ts) ----
+      b1LevelExam,
     ],
   },
 };
