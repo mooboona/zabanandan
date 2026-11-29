@@ -7,6 +7,7 @@
 import type { LanguageContent } from "@/lib/content/types";
 import { a2Vocab, a2Modules, a2Lessons, a2Dialogues, a2Culture, a2LevelExam } from "./ar-a2";
 import { b1Vocab, b1Modules, b1Lessons, b1Dialogues, b1Culture, b1LevelExam } from "./ar-b1";
+import { b2Vocab, b2Modules, b2Lessons, b2Dialogues, b2Culture, b2LevelExam } from "./ar-b2";
 
 const content: LanguageContent = {
   meta: {
@@ -21,7 +22,7 @@ const content: LanguageContent = {
       { id: "A1", label: { fa: "مبتدی", en: "Beginner" }, available: true },
       { id: "A2", label: { fa: "پیش‌متوسط", en: "Elementary" }, available: true },
       { id: "B1", label: { fa: "متوسط", en: "Intermediate" }, available: true },
-      { id: "B2", label: { fa: "متوسط پیشرفته", en: "Upper-intermediate" }, available: false },
+      { id: "B2", label: { fa: "متوسط پیشرفته", en: "Upper-intermediate" }, available: true },
     ],
     tutor: {
       name: "Layla (لیلا)",
@@ -37,6 +38,9 @@ const content: LanguageContent = {
 
     // ---- B1 vocabulary (ar-b1.ts) ----
     ...b1Vocab,
+
+    // ---- B2 Vocab (ar-b2.ts) ----
+    ...b2Vocab,
 
     // greetings & politeness
     { id: "ar-a1-w001", term: "مَرحَباً", meaningFa: "سلام (خنثی و همه‌جا به‌کار می‌رود)", pronunciation: "مَر-حَ-با (marhaban)", pos: "interj", level: "A1", topic: "greetings", example: { text: "مَرحَباً! كَيفَ حالُك؟", fa: "سلام! حالت چطور است؟" } },
@@ -361,6 +365,9 @@ const content: LanguageContent = {
 
     // ---- B1 modules (ar-b1.ts) ----
     ...b1Modules,
+
+    // ---- B2 Modules (ar-b2.ts) ----
+    ...b2Modules,
   ],
 
   lessons: [
@@ -3303,6 +3310,9 @@ const content: LanguageContent = {
 
     // ---- B1 lessons (ar-b1.ts) — appended AFTER A2 so the flow continues A2 → B1 ----
     ...b1Lessons,
+
+    // ---- B2 Lessons (ar-b2.ts) ----
+    ...b2Lessons,
   ],
 
   dialogues: [
@@ -3353,6 +3363,9 @@ const content: LanguageContent = {
 
     // ---- B1 structured dialogues (ar-b1.ts) ----
     ...b1Dialogues,
+
+    // ---- B2 Dialogues (ar-b2.ts) ----
+    ...b2Dialogues,
   ],
 
   dialogExercises: [],
@@ -3385,11 +3398,14 @@ const content: LanguageContent = {
 
     // ---- B1 culture notes (ar-b1.ts) ----
     ...b1Culture,
+
+    // ---- B2 Culture (ar-b2.ts) ----
+    ...b2Culture,
   ],
 
   tests: {
     placement: {
-      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای A1، A2 و B1 عربی فعال‌اند و هر سه، عربی فصحی (Modern Standard Arabic) را آموزش می‌دهند، نه لهجه‌های گفتاری. اگر پاسخ‌ها آسان بود، می‌توانید درس‌ها را سریع‌تر و با تست تسلط رد کنید.",
+      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای A1، A2، B1 و B2 عربی فعال‌اند و هر سه، عربی فصحی (Modern Standard Arabic) را آموزش می‌دهند، نه لهجه‌های گفتاری. اگر پاسخ‌ها آسان بود، می‌توانید درس‌ها را سریع‌تر و با تست تسلط رد کنید.",
       items: [
         {
           kind: "multiple_choice",
@@ -3587,6 +3603,9 @@ const content: LanguageContent = {
 
       // ---- B1 level exam (ar-b1.ts) ----
       b1LevelExam,
+
+      // ---- B2 level exam ----
+      b2LevelExam,
     ],
   },
 };
