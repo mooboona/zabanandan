@@ -8,13 +8,13 @@
 
 ## Summary in Persian (خلاصه برای مالک)
 
-وضعیت فعلی: سطح A2 فرانسه و انگلیسی کامل تست و پوش شد. سپس به درخواست مالک، سایت برای GitHub Pages آماده شد: چون Pages فقط هاست استاتیک است (سرور و دیتابیس ندارد)، یک «حالت دمو» صادقانه ساخته شد که همان برنامه را با ذخیره‌سازی محلی در مرورگر اجرا می‌کند — ثبت‌نام، آموزش، درس‌ها، تمرین‌ها، مرور SRS، آزمون‌ها، گواهی‌ها، کارنامه و دفتر خطاها همه کار می‌کنند و داده‌ها فقط روی دستگاه بازدیدکننده می‌ماند (بنر شفاف بالای سایت هم همین را توضیح می‌دهد). تلفظ صوتی هم در دمو از صدای خودِ دستگاه (Web Speech) پخش می‌شود. در همین مسیر دو باگ واقعی دیگر پیدا و رفع شد: (۱۳) دریافت محتوا با fetch خام بدون توکن در محیط‌های بدون کوکی/استاتیک می‌شکست؛ (۱۴) پاسخ‌های تایپی که با نقطه‌ی پایانی جدا (کاشی «.») وارد می‌شدند به‌اشتباه نادرست گرید می‌شدند — هر دو در مرورگر تست شدند.
+وضعیت فعلی: موج دوم A2 (اسپانیایی و ترکی) هم کامل، تست و پوش شد — هر زبان حالا ۶۰ درس دارد. سایت GitHub Pages با محتوای تازه به‌روز و روی حالت زنده بازبینی شد (حالت دمو با ذخیره‌سازی محلی، بنر شفاف بالای سایت توضیح می‌دهد). درس اول A2 اسپانیایی در مرورگر کامل شد (سه تمرین «درست!»، پیشرفت بعد از رفرش ماند، آزمون A2 دیده شد، ردیف‌های دیتابیس تأیید شد) و ماژول‌های A2 ترکی هم نمایش داده شدند. این موج باگ واقعی جدیدی نداشت.
 
 ---
 
 ## Current Phase
 
-A2 wave 1/4 (fr+en) DONE + GitHub Pages demo LIVE (https://mooboona.github.io/zabanandan/, local-only demo storage honestly disclosed). Owner directives: fully autonomous, «don't stop until the site is complete» — build all sections, report each. IN PROGRESS: A2 wave 2/4 (es+tr), same create→E2E→debug→push→Telegram-report loop.
+A2 waves 1–2/4 DONE (fr+en, then es+tr) + GitHub Pages demo LIVE and synced with main (https://mooboona.github.io/zabanandan/, local-only demo storage honestly disclosed). Owner directives: fully autonomous, «don't stop until the site is complete». IN PROGRESS: A2 wave 3/4 (ja+ar), same create→E2E→debug→push→sync-Pages→Telegram-report loop.
 
 ## Completed
 
@@ -46,11 +46,12 @@ A2 wave 1/4 (fr+en) DONE + GitHub Pages demo LIVE (https://mooboona.github.io/za
 - [x] GitHub Pages demo mode (2026-11-30, owner request «روی گیتهاب پیج سایت رو بالا بیار»): Pages is static-only (no server/DB possible), so an HONEST demo backend (`src/lib/demo.ts`) was added, activated only in the export build (`NEXT_PUBLIC_DEMO=1`, `scripts/build-static.sh` stashes `src/app/api` for the build and restores it, isolated distDir, basePath /zabanandan). Same response shapes as the real API; localStorage persistence; SM-2 via the shared `@/lib/srs`; grading via the shared content `checkAnswer`; placement/exams/certificates (serial ZBD-XX-LVL-HEX) replicated; TTS fallback honestly 503 (device Web Speech voices still work — they need no server). Honest demo banner (fa/en i18n) discloses local-only storage + audio limits; SW registration skipped in demo. Browser E2E of the exported build served at /zabanandan/ (Pages-like layout): register → recovery code → enroll en → A2 modules → lesson complete → RELOAD persists (مرور کن 9, completed state).
 - [x] Fix 13 (2026-11-30, found during demo E2E): `offline.loadContent` did a raw un-authenticated fetch → blank course home in cookie-blocked and static-demo environments. Now goes through the api client (mirrors fix 10). `flushQueue` no-ops in demo (nothing to sync).
 - [x] Fix 14 (2026-11-30, found during demo E2E): typed answers ending with a SEPARATE punctuation tile («yesterday» + «.») graded FALSE — shared `norm()` stripped the trailing dot but left the trailing space. Added `.trim()`; unit-verified spaced/plain/wrong forms; demo browser re-verified «درست!». Affects lessons, exams, error practice in BOTH server and demo (shared grader).
+- [x] A2 wave 2 (2026-11-30, «don't stop until complete»): `src/content/es-a2.ts` + `src/content/tr-a2.ts` via 2 parallel subagents (small-batch Write+append), wired into es.ts/tr.ts additively (A1 untouched). Per language: 30 lessons (m0 review; es: perfecto/indefinido/futuro/comparativos/object pronouns/travel/health/invitations/writing capstone; tr: -di/-miş/-ecek/comparison/-Abilmek+-mAlI/travel/health/invitations/writing capstone), 90 vocab, dialogues es-dlg-04 «در پذیرش هتل» + es-dlg-05 «در مطب پزشک», tr-dlg-04 «در هتل» + tr-dlg-05 «در مطب پزشک», 2 culture notes each, A2 exam (pass 70). Honest placement notes (A1+A2 active). Validator 8/8 (es 303 vocab/265 ex; tr 301/239); tsc src + eslint clean; api-checkup es/tr→60 → 47/47 PASS. Browser E2E (fresh account a2wave2_check, deleted after; mobi/sara_test kept): es-a2-m0-l0 full flow — MCQ «El café está caliente» درست!, word_order tiles→بررسی enabled (fix-12 regression PASS) «¿Dónde está el café?» درست!, translation درست! → completion summary → RELOAD persists (مرور کن 3) → tests tab lists A2 exam → DB rows (LessonProgress COMPLETED, 3 VocabCards, 3 ExerciseAttempts, LESSON_COMPLETED event). tr course: 10 A2 modules + honest noteFa verified. NO new real bugs. Pushed bfd73f5 (main); Pages rebuilt + gh-pages fdac300 + live check: new build id served, live smoke test (register→enroll es→A2 modules visible, demo banner intact). NOTE: an apparent missing-bracket IPA bug in es-a2 was investigated and turned out to be a terminal-display artifact (literal «[m» stripped in tool output); file content was always correct — verified via codepoints.
 
 ## Incomplete / Not Started
 
 - [x] GitHub Pages deployment LIVE: https://mooboona.github.io/zabanandan/ (repo made public — required for Pages on a free account; secrets never tracked, remote history clean). Deployed via gh-pages branch + .nojekyll (Jekyll was excluding the underscore-prefixed `_next/` assets — classic gotcha, diagnosed via live 404 on one chunk). Live E2E: register → enroll en → A2 lesson → exercises graded «درست!» → reload persists; zero console errors.
-- [ ] A2 waves 2–4 for the remaining 6 languages (es+tr, ja+ar, zh+ru) — same create→E2E→debug→push loop, two languages per wave.
+- [ ] A2 waves 3–4 for the remaining 4 languages (ja+ar, then zh+ru) — same create→E2E→debug→push→sync-Pages loop, two languages per wave.
 - [ ] Deployment to external hosting (owner decision documented in DEPLOYMENT.md when written).
 - [ ] Admin panel polish if gaps found.
 
@@ -101,7 +102,7 @@ Honest note on TTS quality: audio is real speech in all 8 languages and plays co
 
 ## Repository Status
 
-- Remote: `github.com/mooboona/zabanandan` (private), branch `main`, HEAD 51be2f3 (Pages deployment live; .nojekyll fix).
+- Remote: `github.com/mooboona/zabanandan`, branches `main` HEAD bfd73f5 (A2 wave 2) and `gh-pages` HEAD fdac300 (Pages demo synced).
 - PUSHED 2026-11-29. Security incident handled BEFORE push: `.env` was tracked in old local history (never pushed); history rebuilt as a single clean commit (orphan branch); `.env` now gitignored + untracked; GitHub API confirms `.env` is Not Found on the remote. No credential rotation needed since nothing was ever transmitted.
 
 ## Deployment Status
@@ -124,4 +125,4 @@ Honest note on TTS quality: audio is real speech in all 8 languages and plays co
 
 ## Last Report
 
-2026-11-30 (5) — A2 wave 1 (fr+en) authored/tested/pushed (fix 12 found in E2E), then GitHub Pages demo built, deployed LIVE, E2E-verified on the live site with fixes 13–14. 2026-11-29 (4) — Owner asked for lesson-wide pronunciation audio, then the next phase. Shipped /api/tts + SpeakButton everywhere words appear; verified all 8 languages + real in-browser playback. 3 more bugs found & fixed en route (mixed-text TTS, iframe review queue, scroll reset). Test accounts cleaned; 47/47 API regression PASS. THEN pushed the milestone to GitHub with a rebuilt clean history after discovering .env was tracked locally (never pushed; remote verified clean). Reports sent in Persian (Telegram, OK).
+2026-11-30 (6) — A2 wave 2 (es+tr) created/E2E'd/pushed; Pages demo rebuilt, synced, live-verified. No new bugs. Telegram report OK. 2026-11-30 (5) — A2 wave 1 (fr+en) authored/tested/pushed (fix 12 found in E2E), then GitHub Pages demo built, deployed LIVE, E2E-verified on the live site with fixes 13–14. 2026-11-29 (4) — Owner asked for lesson-wide pronunciation audio, then the next phase. Shipped /api/tts + SpeakButton everywhere words appear; verified all 8 languages + real in-browser playback. 3 more bugs found & fixed en route (mixed-text TTS, iframe review queue, scroll reset). Test accounts cleaned; 47/47 API regression PASS. THEN pushed the milestone to GitHub with a rebuilt clean history after discovering .env was tracked locally (never pushed; remote verified clean). Reports sent in Persian (Telegram, OK).
