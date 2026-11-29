@@ -1,9 +1,10 @@
-// Russian content — A1 path (verified beginner content).
-// Levels A2–B2 are declared honestly as NOT yet available (spec 4).
+// Russian content — A1 path (verified beginner content) + A2 path (ru-a2.ts, merged below).
+// Levels B1–B2 are declared honestly as NOT yet available (spec 4).
 // No audio assets exist in v1 → written pronunciation guidance only (spec 8).
 // Grammar is deliberately conservative: no present-tense «быть», no articles —
 // both facts are explained honestly instead of being faked (spec 9).
 import type { LanguageContent } from "@/lib/content/types";
+import { a2Vocab, a2Modules, a2Lessons, a2Dialogues, a2Culture, a2LevelExam } from "./ru-a2";
 
 const content: LanguageContent = {
   meta: {
@@ -16,7 +17,7 @@ const content: LanguageContent = {
     direction: "ltr",
     levels: [
       { id: "A1", label: { fa: "مبتدی (A1)", en: "Beginner (A1)" }, available: true },
-      { id: "A2", label: { fa: "پیش‌متوسط (A2)", en: "Elementary (A2)" }, available: false },
+      { id: "A2", label: { fa: "پیش‌متوسط (A2)", en: "Elementary (A2)" }, available: true },
       { id: "B1", label: { fa: "متوسط (B1)", en: "Intermediate (B1)" }, available: false },
       { id: "B2", label: { fa: "متوسط پیشرفته (B2)", en: "Upper-intermediate (B2)" }, available: false },
     ],
@@ -29,6 +30,9 @@ const content: LanguageContent = {
   },
 
   vocab: [
+    // ---- A2 vocabulary (ru-a2.ts) ----
+    ...a2Vocab,
+
     // greetings & politeness
     { id: "ru-a1-w001", term: "приве́т", meaningFa: "سلام (خودمانی)", pronunciation: "[prʲɪˈvʲet] پریویِت", pos: "interj", level: "A1", topic: "greetings", example: { text: "Привет, Анна!", fa: "سلام آننا!" } },
     { id: "ru-a1-w002", term: "здра́вствуйте", meaningFa: "سلام (رسمی)", pronunciation: "[ˈzdrastvəjtʲɪ] زدراسْتْوویْتِ", pos: "interj", level: "A1", topic: "greetings", noteFa: "«в» نخست خوانده نمی‌شود؛ این سلام برای غریبه‌ها، فروشنده‌ها و موقعیت‌های رسمی است." },
@@ -360,6 +364,9 @@ const content: LanguageContent = {
       descriptionFa: "«می‌توانم» و «لازم است»، ساختن آینده با «буду + مصدر»، برنامه‌ریزی آخر هفته و جمع‌بندی الگوهای مسیر A1.",
       lessonIds: ["ru-a1-m9-l27", "ru-a1-m9-l28", "ru-a1-m9-l29"],
     },
+
+    // ---- A2 modules (ru-a2.ts) ----
+    ...a2Modules,
   ],
 
   lessons: [
@@ -3351,6 +3358,9 @@ const content: LanguageContent = {
         },
       ],
     },
+
+    // ---- A2 lessons (ru-a2.ts) — appended AFTER A1 so «next lesson» flows A1 → A2 ----
+    ...a2Lessons,
   ],
 
   dialogues: [
@@ -3396,6 +3406,9 @@ const content: LanguageContent = {
       ],
       exerciseIds: ["ru-a1-e033", "ru-a1-e034"],
     },
+
+    // ---- A2 structured dialogues (ru-a2.ts) ----
+    ...a2Dialogues,
   ],
 
   dialogExercises: [],
@@ -3422,11 +3435,14 @@ const content: LanguageContent = {
       topic: "customs",
       bodyFa: "هر روسی سه نام دارد: نام کوچک (и́мя)، نام پدری (о́тчество) و نام خانوادگی (фами́лия). نام پدری از نام پدر ساخته می‌شود: از «Иван» برای پسر «Ива́нович» و برای دختر «Ива́новна». در موقعیت‌های رسمی مردم را با «نام کوچک + نام پدری» خطاب می‌کنند (مثل «Анна Петро́вна») و صدا کردن فقط نام کوچک نشانه‌ی صمیمیت است. دوستان اغلب نام کوچک را خوش‌آهنگ‌تر می‌کنند: «Анна» می‌شود «Аня».",
     },
+
+    // ---- A2 culture notes (ru-a2.ts) ----
+    ...a2Culture,
   ],
 
   tests: {
     placement: {
-      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. فعلاً فقط مسیر A1 فعال است؛ اگر پاسخ‌ها آسان بود، می‌توانید درس‌ها را سریع‌تر و با تست تسلط رد کنید.",
+      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای A1 و A2 روسی فعال‌اند؛ اگر همه را درست جواب دادید و روسی برایتان آسان بود، می‌توانید درس‌ها را سریع‌تر و با تست تسلط رد کنید.",
       items: [
         {
           kind: "multiple_choice",
@@ -3618,6 +3634,9 @@ const content: LanguageContent = {
           },
         ],
       },
+
+      // ---- A2 level exam (ru-a2.ts) ----
+      a2LevelExam,
     ],
   },
 };

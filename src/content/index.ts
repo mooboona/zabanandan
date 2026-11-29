@@ -81,8 +81,10 @@ export function checkAnswer(code: string, ex: { kind: string; id: string }, answ
     }
     case "word_order": {
       const e = ex as unknown as { answer: string; altAccepted?: string[] };
-      const a = norm(String(answer ?? ""));
-      return [e.answer, ...(e.altAccepted ?? [])].some((acc) => norm(acc) === a);
+      // fix 15: CJK answers have no internal spaces but tiles join with spaces —
+      // compare whitespace-insensitively on BOTH sides (tile order still decides correctness).
+      const a = norm(String(answer ?? "")).replace(/\s+/g, "");
+      return [e.answer, ...(e.altAccepted ?? [])].some((acc) => norm(acc).replace(/\s+/g, "") === a);
     }
     case "error_detection": {
       const e = ex as unknown as { answerIndex: number };

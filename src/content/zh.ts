@@ -1,9 +1,10 @@
-// Chinese (Mandarin) content — HSK 1 path (verified beginner content).
-// Levels HSK 2–4 are declared honestly as NOT yet available (spec 4).
+// Chinese (Mandarin) content — HSK 1 path (verified beginner content) + HSK 2 path (zh-a2.ts, merged below).
+// Levels HSK 3–4 are declared honestly as NOT yet available (spec 4).
 // The curriculum follows the official HSK framework; level-1 vocabulary is drawn
 // from the HSK 2.0 Level-1 word list (150 words) — nothing beyond it is claimed.
 // No audio assets exist in v1 → pinyin with tone marks as written pronunciation guidance (spec 8).
 import type { LanguageContent } from "@/lib/content/types";
+import { a2Vocab, a2Modules, a2Lessons, a2Dialogues, a2Culture, a2LevelExam } from "./zh-a2";
 
 const content: LanguageContent = {
   meta: {
@@ -16,7 +17,7 @@ const content: LanguageContent = {
     direction: "ltr",
     levels: [
       { id: "HSK1", label: { fa: "پایه (HSK 1)", en: "Beginner (HSK 1)" }, available: true },
-      { id: "HSK2", label: { fa: "پایه‌ی بالاتر (HSK 2)", en: "Elementary (HSK 2)" }, available: false },
+      { id: "HSK2", label: { fa: "پایه‌ی بالاتر (HSK 2)", en: "Elementary (HSK 2)" }, available: true },
       { id: "HSK3", label: { fa: "متوسط (HSK 3)", en: "Intermediate (HSK 3)" }, available: false },
       { id: "HSK4", label: { fa: "متوسط پیشرفته (HSK 4)", en: "Upper-intermediate (HSK 4)" }, available: false },
     ],
@@ -29,6 +30,9 @@ const content: LanguageContent = {
   },
 
   vocab: [
+    // ---- A2 vocabulary (zh-a2.ts) ----
+    ...a2Vocab,
+
     // greetings & politeness
     { id: "zh-a1-w001", term: "你好", meaningFa: "سلام", pronunciation: "nǐ hǎo", pos: "interj", level: "HSK1", topic: "greetings", example: { text: "你好，李明！", fa: "سلام، لی مینگ!" } },
     { id: "zh-a1-w002", term: "您", meaningFa: "شما (شکل احترام‌آمیز «تو»)", pronunciation: "nín", pos: "pron", level: "HSK1", topic: "politeness", noteFa: "您 همان «你» است با احترام بیشتر؛ برای افراد مسن‌تر و موقعیت‌های رسمی: 您好 (nín hǎo)." },
@@ -345,6 +349,9 @@ const content: LanguageContent = {
       descriptionFa: "توانایی با «会»، قصد آینده با «要/想 + فعل»، پرسش «چه وقت؟» و برنامه‌ریزی آخر هفته با دوست‌ها.",
       lessonIds: ["zh-a1-m9-l1", "zh-a1-m9-l2", "zh-a1-m9-l3"],
     },
+
+    // ---- A2 modules (zh-a2.ts) ----
+    ...a2Modules,
   ],
 
   lessons: [
@@ -3648,6 +3655,8 @@ const content: LanguageContent = {
         },
       ],
     },
+    // ---- A2 lessons (zh-a2.ts) — appended AFTER A1 so «next lesson» flows A1 → A2 ----
+    ...a2Lessons,
   ],
 
   dialogues: [
@@ -3696,6 +3705,9 @@ const content: LanguageContent = {
       ],
       exerciseIds: ["zh-a1-e031", "zh-a1-e032"],
     },
+
+    // ---- A2 structured dialogues (zh-a2.ts) ----
+    ...a2Dialogues,
   ],
 
   dialogExercises: [],
@@ -3722,11 +3734,14 @@ const content: LanguageContent = {
       topic: "etiquette",
       bodyFa: "در نام چینی، نام خانوادگی اول می‌آید: در «王小龙»، «王» نام خانوادگی است. برای خطاب دوستانه به هم‌سن‌سال از «小 + نام خانوادگی» (مثل 小王) و برای احترام از «نام خانوادگی + 老师» (مثل 王老师) استفاده می‌شود. واژه‌های «请» (لطفاً)، «谢谢» و «对不起» ستون‌های ادب روزمره‌اند؛ هرچند چینی‌ها میان نزدیکان کمتر تشکر می‌گویند و محبت را بیشتر با عمل نشان می‌دهند.",
     },
+
+    // ---- A2 culture notes (zh-a2.ts) ----
+    ...a2Culture,
   ],
 
   tests: {
     placement: {
-      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. فعلاً فقط مسیر HSK 1 فعال است؛ برنامه‌ی درسی زبان‌دان برای چینی بر چارچوب رسمی HSK استوار است و واژگان این سطح از دامنه‌ی فهرست رسمی HSK 1 (نسخه‌ی ۲.۰، ۱۵۰ واژه) انتخاب شده است — بیش از آن ادعا نمی‌کنیم. سطوح HSK 2 تا HSK 4 پس از تکمیل و بازبینی محتوا، به‌ترتیب فعال خواهند شد.",
+      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای HSK 1 و HSK 2 چینی فعال‌اند؛ برنامه‌ی درسی زبان‌دان برای چینی بر چارچوب رسمی HSK استوار است و واژگان این سطح‌ها از دامنه‌ی فهرست‌های رسمی HSK انتخاب شده است — بیش از آن ادعا نمی‌کنیم. سطوح HSK 3 و HSK 4 پس از تکمیل و بازبینی محتوا، به‌ترتیب فعال خواهند شد.",
       items: [
         {
           kind: "multiple_choice",
@@ -3920,6 +3935,9 @@ const content: LanguageContent = {
           },
         ],
       },
+
+      // ---- A2 level exam (zh-a2.ts) ----
+      a2LevelExam,
     ],
   },
 };

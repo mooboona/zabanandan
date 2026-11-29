@@ -52,7 +52,10 @@ export async function POST(req: Request) {
       where: { userLanguageId_exerciseId: { userLanguageId: ul.id, exerciseId } },
     });
     const correctAnswer = extractCorrectAnswer(exercise);
-    const nextReview = new Date(Date.now() + 24 * 3600 * 1000);
+    // fix 16: a fresh miss must be due IMMEDIATELY (the learner just got it wrong;
+    // +24h made the error-practice queue empty exactly when it mattered). Forward
+    // scheduling stays with /api/errors/grade after practice.
+    const nextReview = new Date();
     if (existing && !existing.resolved) {
       const updated = await db.errorNote.update({
         where: { id: existing.id },
