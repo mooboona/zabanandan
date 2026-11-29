@@ -1,11 +1,12 @@
-// Arabic (Modern Standard Arabic / الفصحى) content — A1 path (verified beginner content) + A2 path (ar-a2.ts, merged below).
-// Levels B1+ are declared honestly as NOT yet available (spec 4).
+// Arabic (Modern Standard Arabic / الفصحى) content — A1 path + A2 path (ar-a2.ts) + B1 path (ar-b1.ts), all merged below.
+// Level B2 is declared honestly as NOT yet available (spec 4).
 // No audio assets exist in v1 → written pronunciation guidance only (spec 8).
 // The curriculum teaches Modern Standard Arabic (فصحی) — the shared written/official language;
 // spoken dialects (لهجه‌ها) differ by country (see culture notes).
 // Target-language strings are pure Arabic; the UI renders this language RTL.
 import type { LanguageContent } from "@/lib/content/types";
 import { a2Vocab, a2Modules, a2Lessons, a2Dialogues, a2Culture, a2LevelExam } from "./ar-a2";
+import { b1Vocab, b1Modules, b1Lessons, b1Dialogues, b1Culture, b1LevelExam } from "./ar-b1";
 
 const content: LanguageContent = {
   meta: {
@@ -19,7 +20,7 @@ const content: LanguageContent = {
     levels: [
       { id: "A1", label: { fa: "مبتدی", en: "Beginner" }, available: true },
       { id: "A2", label: { fa: "پیش‌متوسط", en: "Elementary" }, available: true },
-      { id: "B1", label: { fa: "متوسط", en: "Intermediate" }, available: false },
+      { id: "B1", label: { fa: "متوسط", en: "Intermediate" }, available: true },
       { id: "B2", label: { fa: "متوسط پیشرفته", en: "Upper-intermediate" }, available: false },
     ],
     tutor: {
@@ -33,6 +34,9 @@ const content: LanguageContent = {
   vocab: [
     // ---- A2 vocabulary (ar-a2.ts) ----
     ...a2Vocab,
+
+    // ---- B1 vocabulary (ar-b1.ts) ----
+    ...b1Vocab,
 
     // greetings & politeness
     { id: "ar-a1-w001", term: "مَرحَباً", meaningFa: "سلام (خنثی و همه‌جا به‌کار می‌رود)", pronunciation: "مَر-حَ-با (marhaban)", pos: "interj", level: "A1", topic: "greetings", example: { text: "مَرحَباً! كَيفَ حالُك؟", fa: "سلام! حالت چطور است؟" } },
@@ -354,6 +358,9 @@ const content: LanguageContent = {
 
     // ---- A2 modules (ar-a2.ts) ----
     ...a2Modules,
+
+    // ---- B1 modules (ar-b1.ts) ----
+    ...b1Modules,
   ],
 
   lessons: [
@@ -3293,6 +3300,9 @@ const content: LanguageContent = {
 
     // ---- A2 lessons (ar-a2.ts) — appended AFTER A1 so «next lesson» flows A1 → A2 ----
     ...a2Lessons,
+
+    // ---- B1 lessons (ar-b1.ts) — appended AFTER A2 so the flow continues A2 → B1 ----
+    ...b1Lessons,
   ],
 
   dialogues: [
@@ -3340,6 +3350,9 @@ const content: LanguageContent = {
 
     // ---- A2 structured dialogues (ar-a2.ts) ----
     ...a2Dialogues,
+
+    // ---- B1 structured dialogues (ar-b1.ts) ----
+    ...b1Dialogues,
   ],
 
   dialogExercises: [],
@@ -3369,11 +3382,14 @@ const content: LanguageContent = {
 
     // ---- A2 culture notes (ar-a2.ts) ----
     ...a2Culture,
+
+    // ---- B1 culture notes (ar-b1.ts) ----
+    ...b1Culture,
   ],
 
   tests: {
     placement: {
-      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای A1 و A2 عربی فعال‌اند و هر دو، عربی فصحی (Modern Standard Arabic) را آموزش می‌دهند، نه لهجه‌های گفتاری. اگر پاسخ‌ها آسان بود، می‌توانید درس‌ها را سریع‌تر و با تست تسلط رد کنید.",
+      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای A1، A2 و B1 عربی فعال‌اند و هر سه، عربی فصحی (Modern Standard Arabic) را آموزش می‌دهند، نه لهجه‌های گفتاری. اگر پاسخ‌ها آسان بود، می‌توانید درس‌ها را سریع‌تر و با تست تسلط رد کنید.",
       items: [
         {
           kind: "multiple_choice",
@@ -3568,6 +3584,9 @@ const content: LanguageContent = {
 
       // ---- A2 level exam (ar-a2.ts) ----
       a2LevelExam,
+
+      // ---- B1 level exam (ar-b1.ts) ----
+      b1LevelExam,
     ],
   },
 };

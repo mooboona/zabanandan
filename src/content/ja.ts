@@ -1,9 +1,10 @@
-// Japanese content — N5 path (verified beginner content, です/ます polite style only) + A2 path (ja-a2.ts, merged below).
-// Levels N4–N2 are declared honestly as NOT yet available (spec 4).
+// Japanese content — N5 path + A2 path (ja-a2.ts) + B1 path (ja-b1.ts), all merged below.
+// Levels N4/N3/N2 are declared honestly as NOT yet available (spec 4).
 // No audio assets exist in v1 → written Hepburn romaji guidance only (spec 8).
 // Kana-first approach: N5 vocabulary is written in kana; kanji is intentionally minimal.
 import type { LanguageContent } from "@/lib/content/types";
 import { a2Vocab, a2Modules, a2Lessons, a2Dialogues, a2Culture, a2LevelExam } from "./ja-a2";
+import { b1Vocab, b1Modules, b1Lessons, b1Dialogues, b1Culture, b1LevelExam } from "./ja-b1";
 
 const content: LanguageContent = {
   meta: {
@@ -17,6 +18,7 @@ const content: LanguageContent = {
     levels: [
       { id: "N5", label: { fa: "مقدماتی (JLPT N5)", en: "Beginner (JLPT N5)" }, available: true },
       { id: "A2", label: { fa: "پیش‌متوسط (A2)", en: "Elementary (A2)" }, available: true },
+      { id: "B1", label: { fa: "متوسط (B1)", en: "Intermediate (B1)" }, available: true },
       { id: "N4", label: { fa: "پیش‌متوسط (JLPT N4)", en: "Elementary (JLPT N4)" }, available: false },
       { id: "N3", label: { fa: "متوسط (JLPT N3)", en: "Intermediate (JLPT N3)" }, available: false },
       { id: "N2", label: { fa: "متوسط پیشرفته (JLPT N2)", en: "Upper-intermediate (JLPT N2)" }, available: false },
@@ -32,6 +34,9 @@ const content: LanguageContent = {
   vocab: [
     // ---- A2 vocabulary (ja-a2.ts) ----
     ...a2Vocab,
+
+    // ---- B1 vocabulary (ja-b1.ts) ----
+    ...b1Vocab,
 
     // greetings
     { id: "ja-a1-w001", term: "おはよう", meaningFa: "صبح بخیر (خودمانی)", pronunciation: "ohayō (اُهایُو)", pos: "interj", level: "N5", topic: "greetings", noteFa: "شکل مؤدبانه‌تر: おはよう ございます.", related: ["おはよう ございます"] },
@@ -342,6 +347,9 @@ const content: LanguageContent = {
 
     // ---- A2 modules (ja-a2.ts) ----
     ...a2Modules,
+
+    // ---- B1 modules (ja-b1.ts) ----
+    ...b1Modules,
   ],
 
   lessons: [
@@ -3291,6 +3299,9 @@ const content: LanguageContent = {
     },
     // ---- A2 lessons (ja-a2.ts) — appended AFTER A1 so «next lesson» flows A1 → A2 ----
     ...a2Lessons,
+
+    // ---- B1 lessons (ja-b1.ts) — appended AFTER A2 so the flow continues A2 → B1 ----
+    ...b1Lessons,
   ],
 
   dialogues: [
@@ -3338,6 +3349,9 @@ const content: LanguageContent = {
 
     // ---- A2 structured dialogues (ja-a2.ts) ----
     ...a2Dialogues,
+
+    // ---- B1 structured dialogues (ja-b1.ts) ----
+    ...b1Dialogues,
   ],
 
   dialogExercises: [],
@@ -3367,11 +3381,14 @@ const content: LanguageContent = {
 
     // ---- A2 culture notes (ja-a2.ts) ----
     ...a2Culture,
+
+    // ---- B1 culture notes (ja-b1.ts) ----
+    ...b1Culture,
   ],
 
   tests: {
     placement: {
-      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای A1 (N5) و A2 ژاپنی فعال‌اند؛ اگر پاسخ‌ها آسان بود، می‌توانید درس‌ها را سریع‌تر بگذرانید. سطوح N4 تا N2 به‌زودی و پس از تأیید محتوا اضافه می‌شوند.",
+      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای A1 (N5)، A2 و B1 ژاپنی فعال‌اند؛ اگر پاسخ‌ها آسان بود، می‌توانید درس‌ها را سریع‌تر بگذرانید. سطح N4 به‌زودی و پس از تأیید محتوا اضافه می‌شود.",
       items: [
         {
           kind: "multiple_choice",
@@ -3568,6 +3585,9 @@ const content: LanguageContent = {
 
       // ---- A2 level exam (ja-a2.ts) ----
       a2LevelExam,
+
+      // ---- B1 level exam (ja-b1.ts) ----
+      b1LevelExam,
     ],
   },
 };
