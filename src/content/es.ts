@@ -1,9 +1,10 @@
-// Spanish content — A1 path (verified beginner content) + A2 path (es-a2.ts, merged below).
-// Levels B1–B2 are declared honestly as NOT yet available (spec 4).
+// Spanish content — A1 path + A2 path (es-a2.ts) + B1 path (es-b1.ts), all merged below.
+// Level B2 is declared honestly as NOT yet available (spec 4).
 // No audio assets exist in v1 → written pronunciation guidance only (spec 8).
 // Pronunciation hints use Latin-American Spanish (seseo): c/z before e/i → [s]; j → [x].
 import type { LanguageContent } from "@/lib/content/types";
 import { a2Vocab, a2Modules, a2Lessons, a2Dialogues, a2Culture, a2LevelExam } from "./es-a2";
+import { b1Vocab, b1Modules, b1Lessons, b1Dialogues, b1Culture, b1LevelExam } from "./es-b1";
 
 const content: LanguageContent = {
   meta: {
@@ -17,7 +18,7 @@ const content: LanguageContent = {
     levels: [
       { id: "A1", label: { fa: "مبتدی (A1)", en: "Beginner (A1)" }, available: true },
       { id: "A2", label: { fa: "پیش‌متوسط (A2)", en: "Elementary (A2)" }, available: true },
-      { id: "B1", label: { fa: "متوسط (B1)", en: "Intermediate (B1)" }, available: false },
+      { id: "B1", label: { fa: "متوسط (B1)", en: "Intermediate (B1)" }, available: true },
       { id: "B2", label: { fa: "متوسط پیشرفته (B2)", en: "Upper-intermediate (B2)" }, available: false },
     ],
     tutor: {
@@ -31,6 +32,9 @@ const content: LanguageContent = {
   vocab: [
     // ---- A2 vocabulary (es-a2.ts) ----
     ...a2Vocab,
+
+    // ---- B1 vocabulary (es-b1.ts) ----
+    ...b1Vocab,
     // greetings & survival basics
     { id: "es-a1-w001", term: "hola", meaningFa: "سلام", pronunciation: "[ˈola] اُلا", pos: "interj", level: "A1", topic: "greetings", example: { text: "¡Hola! ¿Cómo estás?", fa: "سلام! حالت چطوره؟" } },
     { id: "es-a1-w002", term: "buenos días", meaningFa: "روز بخیر (تا ظهر)", pronunciation: "[ˈbwenos ˈðias] بوِنوس دیاس", pos: "phrase", level: "A1", topic: "greetings" },
@@ -352,6 +356,9 @@ const content: LanguageContent = {
     },
     // ---- A2 modules (es-a2.ts) ----
     ...a2Modules,
+
+    // ---- B1 modules (es-b1.ts) ----
+    ...b1Modules,
   ],
 
   lessons: [
@@ -3199,6 +3206,9 @@ const content: LanguageContent = {
     },
     // ---- A2 lessons (es-a2.ts) — appended AFTER A1 so «next lesson» flows A1 → A2 ----
     ...a2Lessons,
+
+    // ---- B1 lessons (es-b1.ts) — appended AFTER A2 so the flow continues A2 → B1 ----
+    ...b1Lessons,
   ],
 
   dialogues: [
@@ -3245,6 +3255,9 @@ const content: LanguageContent = {
     },
     // ---- A2 structured dialogues (es-a2.ts) ----
     ...a2Dialogues,
+
+    // ---- B1 structured dialogues (es-b1.ts) ----
+    ...b1Dialogues,
   ],
 
   dialogExercises: [],
@@ -3273,11 +3286,14 @@ const content: LanguageContent = {
     },
     // ---- A2 culture notes (es-a2.ts) ----
     ...a2Culture,
+
+    // ---- B1 culture notes (es-b1.ts) ----
+    ...b1Culture,
   ],
 
   tests: {
     placement: {
-      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای A1 و A2 اسپانیایی فعال‌اند؛ اگر پاسخ‌ها آسان بود، می‌توانید درس‌ها را سریع‌تر بگذرانید و در آزمون سطح قبول شوید.",
+      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای A1، A2 و B1 اسپانیایی فعال‌اند؛ اگر پاسخ‌ها آسان بود، می‌توانید درس‌ها را سریع‌تر بگذرانید و در آزمون سطح قبول شوید.",
       items: [
         {
           kind: "multiple_choice",
@@ -3473,6 +3489,9 @@ const content: LanguageContent = {
       },
       // ---- A2 level exam (es-a2.ts) ----
       a2LevelExam,
+
+      // ---- B1 level exam (es-b1.ts) ----
+      b1LevelExam,
     ],
   },
 };
