@@ -51,6 +51,7 @@ function norm(s: string): string {
     .toLowerCase()
     .replace(/\s+/g, " ")
     .replace(/[.,!?;:،؟.…]+$/g, "")
+    .trim() // fix 14: stripping a trailing "." after a spaced tile ("yesterday .") left a trailing space → false negatives
     .replace(/[''`´]/g, "'");
 }
 

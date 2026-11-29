@@ -4,6 +4,7 @@
 "use client";
 
 import type { LanguageContent } from "@/lib/content/types";
+import { DEMO } from "@/lib/demo";
 
 const CONTENT_PREFIX = "zbd_content_";
 const PROGRESS_PREFIX = "zbd_progress_";
@@ -41,9 +42,10 @@ export async function loadContent(code: string): Promise<LanguageContent | null>
     }
   }
   try {
-    const res = await fetch(`/api/content/${code}`, { cache: "no-store" });
-    if (!res.ok) return null;
-    const body = (await res.json()) as { content: LanguageContent };
+    // via the api client (Bearer token + demo backend) — a raw fetch broke in
+    // cookie-blocked and static-demo environments (fix 13, mirrors fix 10)
+    const { api } = await import("@/lib/client-api");
+    const body = await api.content<LanguageContent>(code);
     lsSet(CONTENT_PREFIX + code, JSON.stringify(body.content));
     return body.content;
   } catch {
@@ -124,6 +126,7 @@ export function setQueue(ops: QueuedOp[]) {
 }
 
 export async function flushQueue(): Promise<{ applied: number; failed: number } | null> {
+  if (DEMO) return { applied: 0, failed: 0 }; // demo writes locally — nothing to sync
   const ops = getQueue();
   if (ops.length === 0) return { applied: 0, failed: 0 };
   if (typeof navigator !== "undefined" && !navigator.onLine) return null;

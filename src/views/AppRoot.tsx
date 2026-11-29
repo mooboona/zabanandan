@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { toast } from "sonner";
 import { useApp, type View } from "@/lib/store";
+import { DEMO } from "@/lib/demo";
 import { api, ApiError, onUnauthorized } from "@/lib/client-api";
 import { flushQueue, loadUiPrefs, saveUiPrefs, saveProgress, saveCards, type LocalCard } from "@/lib/offline";
 import { getDict, uiDir } from "@/lib/i18n";
@@ -170,8 +171,9 @@ export default function AppRoot() {
     })();
   }, [online, booted, t.syncDone, setCatalog]);
 
-  // service worker + install prompt
+  // service worker + install prompt (demo build: no SW — static host paths differ)
   useEffect(() => {
+    if (DEMO) return;
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch(() => {});
     }
@@ -202,6 +204,11 @@ export default function AppRoot() {
       )}
 
       <main className="flex-1 flex flex-col">
+        {DEMO && (
+          <div className="mx-4 mt-3 rounded-lg border border-amber-600/30 bg-amber-500/10 px-3 py-2 text-[11px] leading-5 text-amber-800 dark:text-amber-200" role="note">
+            {t.demoNotice}
+          </div>
+        )}
         <ViewRouter view={view} />
       </main>
 

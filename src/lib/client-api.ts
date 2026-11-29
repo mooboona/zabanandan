@@ -1,4 +1,8 @@
 // Typed client for the Zabandan API. All requests are relative paths.
+// Static-host demo (GitHub Pages): when the bundle is built with
+// NEXT_PUBLIC_DEMO=1, every call is served by the localStorage demo backend
+// (src/lib/demo.ts) with the same response shapes — no server needed.
+import { DEMO, demoRequest } from "./demo";
 export type PublicUser = {
   id: string;
   username: string;
@@ -96,6 +100,19 @@ export function clearSessionToken() {
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  if (DEMO) {
+    const token = getToken();
+    const { status, body } = await demoRequest(path, init, token);
+    if (status >= 400) {
+      if (status === 401 && token && !AUTH_PUBLIC_PATHS.has(path.split("?")[0]) && unauthorizedHandler) {
+        setToken(null);
+        unauthorizedHandler();
+      }
+      const message = body && typeof body === "object" && "error" in body ? String((body as { error: unknown }).error) : `HTTP ${status}`;
+      throw new ApiError(message, status);
+    }
+    return body as T;
+  }
   const token = getToken();
   const res = await fetch(path, {
     ...init,
@@ -136,6 +153,10 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 // Same 401 contract as request(): a dead session on this protected call resets
 // the app to the sign-in flow instead of failing silently.
 async function requestBlob(path: string): Promise<Blob> {
+  if (DEMO) {
+    // server-side TTS has no equivalent on static hosting — honest failure
+    throw new ApiError("audio unavailable in demo", 503);
+  }
   const token = getToken();
   const res = await fetch(path, {
     headers: token ? { Authorization: `Bearer ${token}` } : {},
