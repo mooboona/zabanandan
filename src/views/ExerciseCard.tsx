@@ -80,6 +80,8 @@ export default function ExerciseCard({
       case "dialogue_complete":
       case "error_detection":
         return choice !== null;
+      case "word_order":
+        return tiles.length === exercise.words.length; // fix 12: was falling to default (value-based) so «بررسی» never enabled
       case "matching":
         return Object.keys(matches).length === exercise.pairs.length;
       case "open_writing":
@@ -89,7 +91,7 @@ export default function ExerciseCard({
       default:
         return value.trim().length > 0;
     }
-  }, [exercise, choice, matches, value, revealed]);
+  }, [exercise, choice, matches, tiles, value, revealed]);
 
   const check = async () => {
     const correct = gradeAnswer(exercise, answer);
