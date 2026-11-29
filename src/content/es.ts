@@ -1,8 +1,9 @@
-// Spanish content — A1 path (verified beginner content).
-// Levels A2–B2 are declared honestly as NOT yet available (spec 4).
+// Spanish content — A1 path (verified beginner content) + A2 path (es-a2.ts, merged below).
+// Levels B1–B2 are declared honestly as NOT yet available (spec 4).
 // No audio assets exist in v1 → written pronunciation guidance only (spec 8).
 // Pronunciation hints use Latin-American Spanish (seseo): c/z before e/i → [s]; j → [x].
 import type { LanguageContent } from "@/lib/content/types";
+import { a2Vocab, a2Modules, a2Lessons, a2Dialogues, a2Culture, a2LevelExam } from "./es-a2";
 
 const content: LanguageContent = {
   meta: {
@@ -15,7 +16,7 @@ const content: LanguageContent = {
     direction: "ltr",
     levels: [
       { id: "A1", label: { fa: "مبتدی (A1)", en: "Beginner (A1)" }, available: true },
-      { id: "A2", label: { fa: "پیش‌متوسط (A2)", en: "Elementary (A2)" }, available: false },
+      { id: "A2", label: { fa: "پیش‌متوسط (A2)", en: "Elementary (A2)" }, available: true },
       { id: "B1", label: { fa: "متوسط (B1)", en: "Intermediate (B1)" }, available: false },
       { id: "B2", label: { fa: "متوسط پیشرفته (B2)", en: "Upper-intermediate (B2)" }, available: false },
     ],
@@ -28,6 +29,8 @@ const content: LanguageContent = {
   },
 
   vocab: [
+    // ---- A2 vocabulary (es-a2.ts) ----
+    ...a2Vocab,
     // greetings & survival basics
     { id: "es-a1-w001", term: "hola", meaningFa: "سلام", pronunciation: "[ˈola] اُلا", pos: "interj", level: "A1", topic: "greetings", example: { text: "¡Hola! ¿Cómo estás?", fa: "سلام! حالت چطوره؟" } },
     { id: "es-a1-w002", term: "buenos días", meaningFa: "روز بخیر (تا ظهر)", pronunciation: "[ˈbwenos ˈðias] بوِنوس دیاس", pos: "phrase", level: "A1", topic: "greetings" },
@@ -347,6 +350,8 @@ const content: LanguageContent = {
       descriptionFa: "آینده با ir a + مصدر، بیان توانایی با poder، وظایف با deber و tener que و برنامه‌ریزی برای آخر هفته.",
       lessonIds: ["es-a1-m9-l26", "es-a1-m9-l27", "es-a1-m9-l28", "es-a1-m9-l29"],
     },
+    // ---- A2 modules (es-a2.ts) ----
+    ...a2Modules,
   ],
 
   lessons: [
@@ -3192,6 +3197,8 @@ const content: LanguageContent = {
         },
       ],
     },
+    // ---- A2 lessons (es-a2.ts) — appended AFTER A1 so «next lesson» flows A1 → A2 ----
+    ...a2Lessons,
   ],
 
   dialogues: [
@@ -3236,6 +3243,8 @@ const content: LanguageContent = {
       ],
       exerciseIds: ["es-a1-e016", "es-a1-e019"],
     },
+    // ---- A2 structured dialogues (es-a2.ts) ----
+    ...a2Dialogues,
   ],
 
   dialogExercises: [],
@@ -3262,11 +3271,13 @@ const content: LanguageContent = {
       topic: "customs",
       bodyFa: "در اسپانیا سلامِ آشنایان با دو بوسه روی گونه رایج است (زن با زن و مرد با زن؛ بین مردها معمولاً دست دادن). در برخورد اول و موقعیت‌های رسمی، دست دادن همراه با «mucho gusto» کافی است. برای خداحافظی خودمانی، «hasta luego» بسیار پرکاربرد است.",
     },
+    // ---- A2 culture notes (es-a2.ts) ----
+    ...a2Culture,
   ],
 
   tests: {
     placement: {
-      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. فعلاً فقط مسیر A1 اسپانیایی فعال است؛ اگر پاسخ‌ها برایتان آسان بود، درس‌های A1 را سریع‌تر بگذرانید و در آزمون سطح قبول شوید. سطح‌های بالاتر بعداً اضافه می‌شوند.",
+      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای A1 و A2 اسپانیایی فعال‌اند؛ اگر پاسخ‌ها آسان بود، می‌توانید درس‌ها را سریع‌تر بگذرانید و در آزمون سطح قبول شوید.",
       items: [
         {
           kind: "multiple_choice",
@@ -3460,6 +3471,8 @@ const content: LanguageContent = {
           },
         ],
       },
+      // ---- A2 level exam (es-a2.ts) ----
+      a2LevelExam,
     ],
   },
 };

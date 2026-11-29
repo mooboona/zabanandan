@@ -14,7 +14,7 @@
 
 ## Current Phase
 
-A2 wave 1/4 DONE + static demo built. Owner directives now active: fully autonomous (no approvals), push each finished section, GitHub Pages deployment, Telegram short report after each major section (loop: create → end-to-end check → debug). IN PROGRESS: Pages deploy + live verification.
+A2 wave 1/4 (fr+en) DONE + GitHub Pages demo LIVE (https://mooboona.github.io/zabanandan/, local-only demo storage honestly disclosed). Owner directives: fully autonomous, «don't stop until the site is complete» — build all sections, report each. IN PROGRESS: A2 wave 2/4 (es+tr), same create→E2E→debug→push→Telegram-report loop.
 
 ## Completed
 
@@ -101,7 +101,7 @@ Honest note on TTS quality: audio is real speech in all 8 languages and plays co
 
 ## Repository Status
 
-- Remote: `github.com/mooboona/zabanandan` (private), branch `main`, HEAD e2b5fbc.
+- Remote: `github.com/mooboona/zabanandan` (private), branch `main`, HEAD 51be2f3 (Pages deployment live; .nojekyll fix).
 - PUSHED 2026-11-29. Security incident handled BEFORE push: `.env` was tracked in old local history (never pushed); history rebuilt as a single clean commit (orphan branch); `.env` now gitignored + untracked; GitHub API confirms `.env` is Not Found on the remote. No credential rotation needed since nothing was ever transmitted.
 
 ## Deployment Status
@@ -118,6 +118,10 @@ Honest note on TTS quality: audio is real speech in all 8 languages and plays co
 2. Deployment decision + DEPLOYMENT.md.
 3. A2+ levels (large content phase) on owner go-ahead.
 
+## Last Periodic Report
+
+2026-11-29 04:42 UTC — sent via Telegram (OK). Content: A2 fr+en done, live Pages demo disclosed as local-only, fixes 12–14, validator 8/8 + api-checkup 47/47 + live-site E2E PASS; next wave es+tr.
+
 ## Last Report
 
-2026-11-29 (4) — Owner asked for lesson-wide pronunciation audio, then the next phase. Shipped /api/tts + SpeakButton everywhere words appear; verified all 8 languages + real in-browser playback. 3 more bugs found & fixed en route (mixed-text TTS, iframe review queue, scroll reset). Test accounts cleaned; 47/47 API regression PASS. THEN pushed the milestone to GitHub with a rebuilt clean history after discovering .env was tracked locally (never pushed; remote verified clean). Reports sent in Persian (Telegram, OK).
+2026-11-30 (5) — A2 wave 1 (fr+en) authored/tested/pushed (fix 12 found in E2E), then GitHub Pages demo built, deployed LIVE, E2E-verified on the live site with fixes 13–14. 2026-11-29 (4) — Owner asked for lesson-wide pronunciation audio, then the next phase. Shipped /api/tts + SpeakButton everywhere words appear; verified all 8 languages + real in-browser playback. 3 more bugs found & fixed en route (mixed-text TTS, iframe review queue, scroll reset). Test accounts cleaned; 47/47 API regression PASS. THEN pushed the milestone to GitHub with a rebuilt clean history after discovering .env was tracked locally (never pushed; remote verified clean). Reports sent in Persian (Telegram, OK).

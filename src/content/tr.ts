@@ -1,7 +1,8 @@
-// Turkish (Istanbul) content — A1 path (verified beginner content).
-// Levels A2–B2 are declared honestly as NOT yet available (spec 4).
+// Turkish (Istanbul) content — A1 path (verified beginner content) + A2 path (tr-a2.ts, merged below).
+// Levels B1–B2 are declared honestly as NOT yet available (spec 4).
 // No audio assets exist in v1 → written pronunciation guidance only (spec 8).
 import type { LanguageContent } from "@/lib/content/types";
+import { a2Vocab, a2Modules, a2Lessons, a2Dialogues, a2Culture, a2LevelExam } from "./tr-a2";
 
 const content: LanguageContent = {
   meta: {
@@ -14,7 +15,7 @@ const content: LanguageContent = {
     direction: "ltr",
     levels: [
       { id: "A1", label: { fa: "مبتدی (A1)", en: "Beginner (A1)" }, available: true },
-      { id: "A2", label: { fa: "پیش‌متوسط (A2)", en: "Elementary (A2)" }, available: false },
+      { id: "A2", label: { fa: "پیش‌متوسط (A2)", en: "Elementary (A2)" }, available: true },
       { id: "B1", label: { fa: "متوسط (B1)", en: "Intermediate (B1)" }, available: false },
       { id: "B2", label: { fa: "متوسط پیشرفته (B2)", en: "Upper-intermediate (B2)" }, available: false },
     ],
@@ -27,6 +28,8 @@ const content: LanguageContent = {
   },
 
   vocab: [
+    // ---- A2 vocabulary (tr-a2.ts) ----
+    ...a2Vocab,
     // greetings & politeness
     { id: "tr-a1-w001", term: "merhaba", meaningFa: "سلام (در هر زمان)", pronunciation: "مِرَحَبا", pos: "interj", level: "A1", topic: "greetings", example: { text: "Merhaba! Nasılsın?", fa: "سلام! حالت چطوره؟" } },
     { id: "tr-a1-w002", term: "günaydın", meaningFa: "صبح بخیر", pronunciation: "گون‌آی‌دِن", pos: "interj", level: "A1", topic: "greetings", example: { text: "Günaydın, öğretmenim!", fa: "صبح بخیر، استاد!" } },
@@ -368,6 +371,8 @@ const content: LanguageContent = {
       descriptionFa: "آینده با -ecek، توانایی با -ebilir، آخر هفته، تولد و فرهنگ bayram.",
       lessonIds: ["tr-a1-m9-l26", "tr-a1-m9-l27", "tr-a1-m9-l28", "tr-a1-m9-l29"],
     },
+    // ---- A2 modules (tr-a2.ts) ----
+    ...a2Modules,
   ],
 
   lessons: [
@@ -3267,6 +3272,8 @@ const content: LanguageContent = {
         },
       ],
     },
+    // ---- A2 lessons (tr-a2.ts) — appended AFTER A1 so «next lesson» flows A1 → A2 ----
+    ...a2Lessons,
   ],
 
   dialogues: [
@@ -3313,6 +3320,8 @@ const content: LanguageContent = {
       ],
       exerciseIds: ["tr-a1-e028", "tr-a1-e031"],
     },
+    // ---- A2 structured dialogues (tr-a2.ts) ----
+    ...a2Dialogues,
   ],
 
   dialogExercises: [],
@@ -3339,11 +3348,13 @@ const content: LanguageContent = {
       topic: "etiquette",
       bodyFa: "ترکی مثل فرانسوی دو شکل خطاب دارد: sen (تو، خودمانی) و siz (شما، محترمانه یا جمع). با غریبه‌ها، افراد بزرگ‌تر و در محل کار با siz شروع کنید. واژه‌های ادب را هم یادتان باشد: lütfen (لطفاً)، teşekkür(ler) یا teşekkür ederim (ممنون)، sağ ol(un) (خودمانی‌تر)، rica ederim (خواهش می‌کنم)، buyurun (بفرمایید) و جفتِ خوش‌آمدگویی hoş geldiniz / hoş bulduk.",
     },
+    // ---- A2 culture notes (tr-a2.ts) ----
+    ...a2Culture,
   ],
 
   tests: {
     placement: {
-      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. فعلاً فقط مسیر A1 ترکی فعال است؛ اگر همه را درست جواب دادید و ترکی برایتان آسان بود، می‌توانید درس‌ها را سریع‌تر و با تست تسلط رد کنید.",
+      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای A1 و A2 ترکی فعال‌اند؛ اگر همه را درست جواب دادید و ترکی برایتان آسان بود، می‌توانید درس‌ها را سریع‌تر و با تست تسلط رد کنید.",
       items: [
         {
           kind: "multiple_choice",
@@ -3535,6 +3546,8 @@ const content: LanguageContent = {
           },
         ],
       },
+      // ---- A2 level exam (tr-a2.ts) ----
+      a2LevelExam,
     ],
   },
 };

@@ -65,3 +65,7 @@ db/*.db-journal
 .env.*
 # TTS audio cache (generated artifacts)
 db/tts-cache/
+
+# static export build artifacts
+.next-export/
+out/
