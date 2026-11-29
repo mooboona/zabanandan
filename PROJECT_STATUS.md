@@ -44,8 +44,7 @@ Pronunciation audio shipped (owner request): /api/tts + SpeakButton across lesso
 ## Incomplete / Not Started
 
 - [ ] Deployment to external hosting (owner decision documented in DEPLOYMENT.md when written).
-- [ ] GitHub push of current verified milestone (repo exists; push pending).
-- [ ] A2+ levels, tutor audio (spec 8: v1 ships without audio), admin panel polish if gaps found.
+- [ ] A2+ levels, tutor audio quality pass (owner ear-check), admin panel polish if gaps found.
 - [ ] Owner-requested scope for remaining Phase 3 items (ask on next contact).
 
 ## Known Bugs
@@ -95,7 +94,8 @@ Honest note on TTS quality: audio is real speech in all 8 languages and plays co
 
 ## Repository Status
 
-- Remote: `github.com/mooboona/zabanandan` (private). Push of current milestone pending.
+- Remote: `github.com/mooboona/zabanandan` (private), branch `main`, HEAD e2b5fbc.
+- PUSHED 2026-11-29. Security incident handled BEFORE push: `.env` was tracked in old local history (never pushed); history rebuilt as a single clean commit (orphan branch); `.env` now gitignored + untracked; GitHub API confirms `.env` is Not Found on the remote. No credential rotation needed since nothing was ever transmitted.
 
 ## Deployment Status
 
@@ -107,11 +107,10 @@ Honest note on TTS quality: audio is real speech in all 8 languages and plays co
 
 ## Exact Next Development Tasks
 
-1. Push verified milestone (audio + fixes) to GitHub — in progress this round.
-2. Owner spot-checks pronunciation quality per language; switch voices via `VOICE_BY_LANG` if requested.
-3. Deployment decision + DEPLOYMENT.md.
-4. A2+ levels (large content phase) on owner go-ahead.
+1. Owner spot-checks pronunciation quality per language; switch voices via `VOICE_BY_LANG` if requested.
+2. Deployment decision + DEPLOYMENT.md.
+3. A2+ levels (large content phase) on owner go-ahead.
 
 ## Last Report
 
-2026-11-29 (4) — Owner asked for lesson-wide pronunciation audio, then the next phase. Shipped /api/tts + SpeakButton everywhere words appear; verified all 8 languages + real in-browser playback. 3 more bugs found & fixed en route (mixed-text TTS, iframe review queue, scroll reset). Test accounts cleaned; 47/47 API regression PASS. Report sent in Persian (Telegram, OK).
+2026-11-29 (4) — Owner asked for lesson-wide pronunciation audio, then the next phase. Shipped /api/tts + SpeakButton everywhere words appear; verified all 8 languages + real in-browser playback. 3 more bugs found & fixed en route (mixed-text TTS, iframe review queue, scroll reset). Test accounts cleaned; 47/47 API regression PASS. THEN pushed the milestone to GitHub with a rebuilt clean history after discovering .env was tracked locally (never pushed; remote verified clean). Reports sent in Persian (Telegram, OK).
