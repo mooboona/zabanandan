@@ -58,10 +58,12 @@ const badLang = await req("POST", "/api/languages/enroll", token, { langCode: "x
 check("unknown language rejected (4xx)", badLang.status >= 400 && badLang.status < 500, `status=${badLang.status}`);
 
 // ---------- 3. Content ----------
+// fr/en ship A1+A2 (60 lessons each) since the A2 wave; the rest are A1-only (30).
+const EXPECTED_LESSONS: Record<string, number> = { fr: 60, en: 60, es: 30, tr: 30, ja: 30, ar: 30, zh: 30, ru: 30 };
 for (const code of ["fr", "en", "es", "tr", "ja", "ar", "zh", "ru"]) {
   const c = await req("GET", `/api/content/${code}`, token);
   const n = c.data?.content?.lessons?.length;
-  check(`content ${code} → 30 lessons`, c.status === 200 && n === 30, `lessons=${n}`);
+  check(`content ${code} → ${EXPECTED_LESSONS[code]} lessons`, c.status === 200 && n === EXPECTED_LESSONS[code], `lessons=${n}`);
 }
 const c404 = await req("GET", "/api/content/xx", token);
 check("unknown content 404", c404.status === 404, `status=${c404.status}`);

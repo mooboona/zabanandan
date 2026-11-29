@@ -1,7 +1,8 @@
-// English content — A1 path (verified beginner content).
-// Levels A2–C2 are declared honestly as NOT yet available (spec 4).
+// English content — A1 path (verified beginner content) + A2 path (en-a2.ts, merged below).
+// Levels B1–C2 are declared honestly as NOT yet available (spec 4).
 // No audio assets exist in v1 → written pronunciation guidance only (spec 8).
 import type { LanguageContent } from "@/lib/content/types";
+import { a2Vocab, a2Modules, a2Lessons, a2Dialogues, a2Culture, a2LevelExam } from "./en-a2";
 
 const content: LanguageContent = {
   meta: {
@@ -14,7 +15,7 @@ const content: LanguageContent = {
     direction: "ltr",
     levels: [
       { id: "A1", label: { fa: "مبتدی (A1)", en: "Beginner (A1)" }, available: true },
-      { id: "A2", label: { fa: "پیش‌متوسط (A2)", en: "Elementary (A2)" }, available: false },
+      { id: "A2", label: { fa: "پیش‌متوسط (A2)", en: "Elementary (A2)" }, available: true },
       { id: "B1", label: { fa: "متوسط (B1)", en: "Intermediate (B1)" }, available: false },
       { id: "B2", label: { fa: "متوسط پیشرفته (B2)", en: "Upper-intermediate (B2)" }, available: false },
       { id: "C1", label: { fa: "پیشرفته (C1)", en: "Advanced (C1)" }, available: false },
@@ -29,6 +30,10 @@ const content: LanguageContent = {
   },
 
   vocab: [
+    // ---- A2 vocabulary (en-a2.ts) ----
+    ...a2Vocab,
+
+    // ---- A1 vocabulary ----
     // greetings & politeness
     { id: "en-a1-w001", term: "hello", meaningFa: "سلام", pronunciation: "هِلو", pos: "interj", level: "A1", topic: "greetings", example: { text: "Hello, Mr. Smith!", fa: "سلام آقای اسمیت!" } },
     { id: "en-a1-w002", term: "hi", meaningFa: "سلام (خودمانی)", pronunciation: "های", pos: "interj", level: "A1", topic: "greetings" },
@@ -341,6 +346,9 @@ const content: LanguageContent = {
       descriptionFa: "با can و can't درباره‌ی توانایی حرف می‌زنید، درخواست مودبانه می‌کنید و برنامه‌های آینده‌تان را با be going to می‌گویید.",
       lessonIds: ["en-a1-m9-l26", "en-a1-m9-l27", "en-a1-m9-l28", "en-a1-m9-l29"],
     },
+
+    // ---- A2 modules (en-a2.ts) ----
+    ...a2Modules,
   ],
 
   lessons: [
@@ -3201,6 +3209,8 @@ const content: LanguageContent = {
         },
       ],
     },
+    // ---- A2 lessons (en-a2.ts) — appended AFTER A1 so «next lesson» flows A1 → A2 ----
+    ...a2Lessons,
   ],
 
   dialogues: [
@@ -3248,6 +3258,9 @@ const content: LanguageContent = {
       ],
       exerciseIds: ["en-a1-e027", "en-a1-e030"],
     },
+
+    // ---- A2 structured dialogues (en-a2.ts) ----
+    ...a2Dialogues,
   ],
 
   dialogExercises: [],
@@ -3274,11 +3287,14 @@ const content: LanguageContent = {
       topic: "customs",
       bodyFa: "در فرهنگ انگلیسی‌زبان، گفت‌وگوی کوتاه با غریبه‌ها معمولاً با موضوع‌های بی‌خطر مثل هوا شروع می‌شود: «It's a lovely day, isn't it?» (روز دلچسبی است، این‌طور نیست؟). «How are you?» بیشتر نقش سلام را دارد تا پرسش واقعی؛ پاسخ کوتاه «Fine, thanks, and you?» کافی است. پرسیدن حقوق، سن یا وضعیت تأهل از تازه‌آشناها نامتعارف است.",
     },
+
+    // ---- A2 culture notes (en-a2.ts) ----
+    ...a2Culture,
   ],
 
   tests: {
     placement: {
-      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. فعلاً فقط مسیر A1 انگلیسی فعال است؛ اگر پاسخ‌ها آسان بود، می‌توانید درس‌ها را سریع‌تر و با تست تسلط رد کنید.",
+      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای A1 و A2 انگلیسی فعال‌اند؛ اگر پاسخ‌ها آسان بود، می‌توانید درس‌ها را سریع‌تر و با تست تسلط رد کنید.",
       items: [
         {
           kind: "multiple_choice",
@@ -3472,6 +3488,9 @@ const content: LanguageContent = {
           },
         ],
       },
+
+      // ---- A2 level exam (en-a2.ts) ----
+      a2LevelExam,
     ],
   },
 };
