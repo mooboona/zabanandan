@@ -58,8 +58,8 @@ const badLang = await req("POST", "/api/languages/enroll", token, { langCode: "x
 check("unknown language rejected (4xx)", badLang.status >= 400 && badLang.status < 500, `status=${badLang.status}`);
 
 // ---------- 3. Content ----------
-// B2 PHASE COMPLETE: all 8 languages ship A1+A2+B1+B2 (120 lessons each).
-const EXPECTED_LESSONS: Record<string, number> = { fr: 120, en: 120, es: 120, tr: 120, ja: 120, ar: 120, zh: 120, ru: 120 };
+// C1 wave 1 (fr+en): fr/en ship A1..C1 (150 lessons each); the other 6 ship A1..B2 (120 each).
+const EXPECTED_LESSONS: Record<string, number> = { fr: 150, en: 150, es: 120, tr: 120, ja: 120, ar: 120, zh: 120, ru: 120 };
 for (const code of ["fr", "en", "es", "tr", "ja", "ar", "zh", "ru"]) {
   const c = await req("GET", `/api/content/${code}`, token);
   const n = c.data?.content?.lessons?.length;
