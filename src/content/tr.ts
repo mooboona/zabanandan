@@ -4,6 +4,7 @@
 import type { LanguageContent } from "@/lib/content/types";
 import { a2Vocab, a2Modules, a2Lessons, a2Dialogues, a2Culture, a2LevelExam } from "./tr-a2";
 import { b1Vocab, b1Modules, b1Lessons, b1Dialogues, b1Culture, b1LevelExam } from "./tr-b1";
+import { b2Vocab, b2Modules, b2Lessons, b2Dialogues, b2Culture, b2LevelExam } from "./tr-b2";
 
 const content: LanguageContent = {
   meta: {
@@ -18,7 +19,7 @@ const content: LanguageContent = {
       { id: "A1", label: { fa: "مبتدی (A1)", en: "Beginner (A1)" }, available: true },
       { id: "A2", label: { fa: "پیش‌متوسط (A2)", en: "Elementary (A2)" }, available: true },
       { id: "B1", label: { fa: "متوسط (B1)", en: "Intermediate (B1)" }, available: true },
-      { id: "B2", label: { fa: "متوسط پیشرفته (B2)", en: "Upper-intermediate (B2)" }, available: false },
+      { id: "B2", label: { fa: "متوسط پیشرفته (B2)", en: "Upper-intermediate (B2)" }, available: true },
     ],
     tutor: {
       name: "Elif",
@@ -34,6 +35,9 @@ const content: LanguageContent = {
 
     // ---- B1 vocabulary (tr-b1.ts) ----
     ...b1Vocab,
+
+    // ---- B2 Vocab (tr-b2.ts) ----
+    ...b2Vocab,
     // greetings & politeness
     { id: "tr-a1-w001", term: "merhaba", meaningFa: "سلام (در هر زمان)", pronunciation: "مِرَحَبا", pos: "interj", level: "A1", topic: "greetings", example: { text: "Merhaba! Nasılsın?", fa: "سلام! حالت چطوره؟" } },
     { id: "tr-a1-w002", term: "günaydın", meaningFa: "صبح بخیر", pronunciation: "گون‌آی‌دِن", pos: "interj", level: "A1", topic: "greetings", example: { text: "Günaydın, öğretmenim!", fa: "صبح بخیر، استاد!" } },
@@ -380,6 +384,9 @@ const content: LanguageContent = {
 
     // ---- B1 modules (tr-b1.ts) ----
     ...b1Modules,
+
+    // ---- B2 Modules (tr-b2.ts) ----
+    ...b2Modules,
   ],
 
   lessons: [
@@ -3284,6 +3291,9 @@ const content: LanguageContent = {
 
     // ---- B1 lessons (tr-b1.ts) — appended AFTER A2 so the flow continues A2 → B1 ----
     ...b1Lessons,
+
+    // ---- B2 Lessons (tr-b2.ts) ----
+    ...b2Lessons,
   ],
 
   dialogues: [
@@ -3335,6 +3345,9 @@ const content: LanguageContent = {
 
     // ---- B1 structured dialogues (tr-b1.ts) ----
     ...b1Dialogues,
+
+    // ---- B2 Dialogues (tr-b2.ts) ----
+    ...b2Dialogues,
   ],
 
   dialogExercises: [],
@@ -3366,11 +3379,14 @@ const content: LanguageContent = {
 
     // ---- B1 culture notes (tr-b1.ts) ----
     ...b1Culture,
+
+    // ---- B2 Culture (tr-b2.ts) ----
+    ...b2Culture,
   ],
 
   tests: {
     placement: {
-      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای A1، A2 و B1 ترکی فعال‌اند؛ اگر همه را درست جواب دادید و ترکی برایتان آسان بود، می‌توانید درس‌ها را سریع‌تر و با تست تسلط رد کنید.",
+      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای A1، A2، B1 و B2 ترکی فعال‌اند؛ اگر همه را درست جواب دادید و ترکی برایتان آسان بود، می‌توانید درس‌ها را سریع‌تر و با تست تسلط رد کنید.",
       items: [
         {
           kind: "multiple_choice",
@@ -3567,6 +3583,9 @@ const content: LanguageContent = {
 
       // ---- B1 level exam (tr-b1.ts) ----
       b1LevelExam,
+
+      // ---- B2 level exam ----
+      b2LevelExam,
     ],
   },
 };
