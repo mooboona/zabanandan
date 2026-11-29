@@ -1,12 +1,19 @@
 "use client";
 
-// Speaker button that plays the pronunciation of a target-language word/phrase
-// via /api/tts (owner request, 2026-11-29). Session-wide blob cache: identical
-// (lang, text) pairs are fetched once and replay instantly afterwards.
-import { useState } from "react";
+// Speaker button for target-language pronunciation (owner request, 2026-11-29;
+// accent fix after owner feedback that server voices sounded foreign —
+// English with a Japanese accent). Playback strategy:
+//   1. NATIVE device voice via Web Speech API (real native accent; strict
+//      same-language voice matching in src/lib/speech.ts);
+//   2. Fallback: /api/tts server synthesis, only when the device has no voice
+//      for that language — with an honest one-line notice (rate-limited).
+// Identical (lang, text) blobs are cached session-wide for the fallback path.
+
+import { useEffect, useState } from "react";
 import { api } from "@/lib/client-api";
 import { useApp } from "@/lib/store";
 import { getDict } from "@/lib/i18n";
+import { preloadVoices, speakNative, stopNative } from "@/lib/speech";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Loader2, Volume2 } from "lucide-react";
@@ -15,6 +22,8 @@ import { toast } from "sonner";
 const audioUrls = new Map<string, string>();
 const players = new Map<string, HTMLAudioElement>();
 let lastFailToastAt = 0; // avoid toast spam while the TTS API is rate-limited
+let lastNoticeToastAt = 0;
+let stopCurrentPlayback: (() => void) | null = null;
 
 // Some lesson examples mix the target word with a Persian gloss in one line
 // ("know → «ناو»"). Only the target-language part before the arrow is spoken.
@@ -40,6 +49,12 @@ export default function SpeakButton({
   const [busy, setBusy] = useState(false);
   const [playing, setPlaying] = useState(false);
 
+  // Preload the device voice list on mount so the first click can speak
+  // synchronously (keeps the iOS user-gesture chain intact).
+  useEffect(() => {
+    preloadVoices();
+  }, []);
+
   const speakable = speakableText(text);
   const key = `${lang}|${speakable}`;
 
@@ -50,8 +65,36 @@ export default function SpeakButton({
     }
     if (busy || playing || !speakable) return;
 
+    // Stop whatever is currently playing (old button state resets cleanly).
+    stopCurrentPlayback?.();
+
+    // 1) Native device voice — real native accent, instant, offline.
+    setBusy(true);
+    const native = await speakNative(lang, speakable, {
+      onEnd: () => setPlaying(false),
+    });
+    if (native.started) {
+      setBusy(false);
+      setPlaying(true);
+      if (typeof window !== "undefined") {
+        (window as unknown as { __zbdSpeech?: { lang: string; text: string; voice: string } }).__zbdSpeech = {
+          lang,
+          text: speakable,
+          voice: native.voiceName ?? "",
+        }; // exposed for automated playback verification
+      }
+      stopCurrentPlayback = () => {
+        stopNative();
+        setPlaying(false);
+        if (typeof window !== "undefined") {
+          delete (window as unknown as { __zbdSpeech?: unknown }).__zbdSpeech;
+        }
+      };
+      return;
+    }
+
+    // 2) Fallback: server synthesis (device lacks a native voice for this language).
     try {
-      setBusy(true);
       let url = audioUrls.get(key);
       if (!url) {
         const blob = await api.tts(lang, speakable);
@@ -72,6 +115,19 @@ export default function SpeakButton({
       }
       setPlaying(true);
       setBusy(false);
+      const now = Date.now();
+      if (now - lastNoticeToastAt > 30000) {
+        lastNoticeToastAt = now;
+        toast.info(t.ttsNonNative);
+      }
+      stopCurrentPlayback = () => {
+        try {
+          audio.pause();
+        } catch {
+          /* ignore */
+        }
+        setPlaying(false);
+      };
     } catch {
       setBusy(false);
       setPlaying(false);
