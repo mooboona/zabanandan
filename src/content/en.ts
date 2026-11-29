@@ -4,6 +4,7 @@
 import type { LanguageContent } from "@/lib/content/types";
 import { a2Vocab, a2Modules, a2Lessons, a2Dialogues, a2Culture, a2LevelExam } from "./en-a2";
 import { b1Vocab, b1Modules, b1Lessons, b1Dialogues, b1Culture, b1LevelExam } from "./en-b1";
+import { b2Vocab, b2Modules, b2Lessons, b2Dialogues, b2Culture, b2LevelExam } from "./en-b2";
 
 const content: LanguageContent = {
   meta: {
@@ -18,7 +19,7 @@ const content: LanguageContent = {
       { id: "A1", label: { fa: "مبتدی (A1)", en: "Beginner (A1)" }, available: true },
       { id: "A2", label: { fa: "پیش‌متوسط (A2)", en: "Elementary (A2)" }, available: true },
       { id: "B1", label: { fa: "متوسط (B1)", en: "Intermediate (B1)" }, available: true },
-      { id: "B2", label: { fa: "متوسط پیشرفته (B2)", en: "Upper-intermediate (B2)" }, available: false },
+      { id: "B2", label: { fa: "متوسط پیشرفته (B2)", en: "Upper-intermediate (B2)" }, available: true },
       { id: "C1", label: { fa: "پیشرفته (C1)", en: "Advanced (C1)" }, available: false },
       { id: "C2", label: { fa: "تسلط (C2)", en: "Mastery (C2)" }, available: false },
     ],
@@ -36,6 +37,9 @@ const content: LanguageContent = {
 
     // ---- B1 vocabulary (en-b1.ts) ----
     ...b1Vocab,
+
+    // ---- B2 Vocab (en-b2.ts) ----
+    ...b2Vocab,
 
     // ---- A1 vocabulary ----
     // greetings & politeness
@@ -356,6 +360,9 @@ const content: LanguageContent = {
 
     // ---- B1 modules (en-b1.ts) ----
     ...b1Modules,
+
+    // ---- B2 Modules (en-b2.ts) ----
+    ...b2Modules,
   ],
 
   lessons: [
@@ -3221,6 +3228,9 @@ const content: LanguageContent = {
 
     // ---- B1 lessons (en-b1.ts) — appended AFTER A2 so the flow continues A2 → B1 ----
     ...b1Lessons,
+
+    // ---- B2 Lessons (en-b2.ts) ----
+    ...b2Lessons,
   ],
 
   dialogues: [
@@ -3274,6 +3284,9 @@ const content: LanguageContent = {
 
     // ---- B1 structured dialogues (en-b1.ts) ----
     ...b1Dialogues,
+
+    // ---- B2 Dialogues (en-b2.ts) ----
+    ...b2Dialogues,
   ],
 
   dialogExercises: [],
@@ -3306,11 +3319,14 @@ const content: LanguageContent = {
 
     // ---- B1 culture notes (en-b1.ts) ----
     ...b1Culture,
+
+    // ---- B2 Culture (en-b2.ts) ----
+    ...b2Culture,
   ],
 
   tests: {
     placement: {
-      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای A1، A2 و B1 انگلیسی فعال‌اند؛ اگر پاسخ‌ها آسان بود، می‌توانید درس‌ها را سریع‌تر و با تست تسلط رد کنید.",
+      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای A1، A2، B1 و B2 انگلیسی فعال‌اند؛ اگر پاسخ‌ها آسان بود، می‌توانید درس‌ها را سریع‌تر و با تست تسلط رد کنید.",
       items: [
         {
           kind: "multiple_choice",
@@ -3510,6 +3526,9 @@ const content: LanguageContent = {
 
       // ---- B1 level exam (en-b1.ts) ----
       b1LevelExam,
+
+      // ---- B2 level exam (fr-b2.ts / en-b2.ts) ----
+      b2LevelExam,
     ],
   },
 };
