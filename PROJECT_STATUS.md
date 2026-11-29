@@ -131,7 +131,7 @@ Honest note on TTS quality: audio is real speech in all 8 languages and plays co
 
 ## Last Periodic Report
 
-2026-11-29 04:42 UTC — sent via Telegram (OK). Content: A2 fr+en done, live Pages demo disclosed as local-only, fixes 12–14, validator 8/8 + api-checkup 47/47 + live-site E2E PASS; next wave es+tr.
+2026-11-29 12:42 UTC — sent via Telegram (OK). Content: B1 wave 1 (fr+en, 90 lessons each) reported as latest completed milestone since last periodic report; B1 wave 2 in progress (es-b1.ts ~half authored, tr-b1.ts not started); validator 8/8 + api-checkup 47/47; no new bugs; no owner action required (pronunciation spot-check still welcome); next: finish es+tr B1, then ja+ar, then zh+ru.
 
 ## Last Report
 
