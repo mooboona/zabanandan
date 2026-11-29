@@ -1,10 +1,11 @@
-// Arabic (Modern Standard Arabic / الفصحى) content — A1 path (verified beginner content).
-// Levels A2–B2 are declared honestly as NOT yet available (spec 4).
+// Arabic (Modern Standard Arabic / الفصحى) content — A1 path (verified beginner content) + A2 path (ar-a2.ts, merged below).
+// Levels B1+ are declared honestly as NOT yet available (spec 4).
 // No audio assets exist in v1 → written pronunciation guidance only (spec 8).
 // The curriculum teaches Modern Standard Arabic (فصحی) — the shared written/official language;
 // spoken dialects (لهجه‌ها) differ by country (see culture notes).
 // Target-language strings are pure Arabic; the UI renders this language RTL.
 import type { LanguageContent } from "@/lib/content/types";
+import { a2Vocab, a2Modules, a2Lessons, a2Dialogues, a2Culture, a2LevelExam } from "./ar-a2";
 
 const content: LanguageContent = {
   meta: {
@@ -17,7 +18,7 @@ const content: LanguageContent = {
     direction: "rtl",
     levels: [
       { id: "A1", label: { fa: "مبتدی", en: "Beginner" }, available: true },
-      { id: "A2", label: { fa: "پیش‌متوسط", en: "Elementary" }, available: false },
+      { id: "A2", label: { fa: "پیش‌متوسط", en: "Elementary" }, available: true },
       { id: "B1", label: { fa: "متوسط", en: "Intermediate" }, available: false },
       { id: "B2", label: { fa: "متوسط پیشرفته", en: "Upper-intermediate" }, available: false },
     ],
@@ -30,6 +31,9 @@ const content: LanguageContent = {
   },
 
   vocab: [
+    // ---- A2 vocabulary (ar-a2.ts) ----
+    ...a2Vocab,
+
     // greetings & politeness
     { id: "ar-a1-w001", term: "مَرحَباً", meaningFa: "سلام (خنثی و همه‌جا به‌کار می‌رود)", pronunciation: "مَر-حَ-با (marhaban)", pos: "interj", level: "A1", topic: "greetings", example: { text: "مَرحَباً! كَيفَ حالُك؟", fa: "سلام! حالت چطور است؟" } },
     { id: "ar-a1-w002", term: "اَلسَّلامُ عَلَيكُم", meaningFa: "سلام بر شما (رسمی و سنتی)", pronunciation: "as-salamu alaykum", pos: "phrase", level: "A1", topic: "greetings", noteFa: "پاسخِ این سلام «وَعَلَيكُمُ اَلسَّلام» است؛ سلام را بی‌پاسخ نمی‌گذارند.", related: ["وَعَلَيكُمُ اَلسَّلام"] },
@@ -347,6 +351,9 @@ const content: LanguageContent = {
       descriptionFa: "آینده با «سَوفَ»، خواسته با «أُريدُ أَنْ»، توانستن با «أَستَطيع» و مرورِ مسیر A1.",
       lessonIds: ["ar-a1-m9-l27", "ar-a1-m9-l28", "ar-a1-m9-l29"],
     },
+
+    // ---- A2 modules (ar-a2.ts) ----
+    ...a2Modules,
   ],
 
   lessons: [
@@ -3283,6 +3290,9 @@ const content: LanguageContent = {
         },
       ],
     },
+
+    // ---- A2 lessons (ar-a2.ts) — appended AFTER A1 so «next lesson» flows A1 → A2 ----
+    ...a2Lessons,
   ],
 
   dialogues: [
@@ -3327,6 +3337,9 @@ const content: LanguageContent = {
       ],
       exerciseIds: ["ar-a1-e031", "ar-a1-e033"],
     },
+
+    // ---- A2 structured dialogues (ar-a2.ts) ----
+    ...a2Dialogues,
   ],
 
   dialogExercises: [],
@@ -3353,11 +3366,14 @@ const content: LanguageContent = {
       topic: "expressions",
       bodyFa: "عربیِ فصیح (الفُصحی) زبانِ کتاب‌ها، روزنامه‌ها، خبرها و مکاتبه‌ی رسمی است و در همه‌ی کشورهای عرب‌زبان — از مراکش تا عراق — یکسان نوشته و فهمیده می‌شود. اما در گفت‌وگوی روزمره هر منطقه لهجه‌ی خودش را دارد: مصری، شامی، خلیجی و مغربی که در تلفظ، واژه‌ها و حتی گرامر فرق می‌کنند. این دوره فصحی یاد می‌دهد تا بتوانید بخوانید، بنویسید و در همه‌جا فهمیده شوید؛ لهجه‌های گفتاری را بعداً بسته به مقصدتان می‌توانید اضافه کنید.",
     },
+
+    // ---- A2 culture notes (ar-a2.ts) ----
+    ...a2Culture,
   ],
 
   tests: {
     placement: {
-      noteFa: "این آزمون کوتاه شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. فعلاً مسیر A1 فعال است و این مسیر، عربی فصحی (Modern Standard Arabic) را آموزش می‌دهد، نه لهجه‌های گفتاری. اگر پاسخ‌ها برایتان آسان بود، می‌توانید درس‌ها را سریع‌تر بگذرانید.",
+      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای A1 و A2 عربی فعال‌اند و هر دو، عربی فصحی (Modern Standard Arabic) را آموزش می‌دهند، نه لهجه‌های گفتاری. اگر پاسخ‌ها آسان بود، می‌توانید درس‌ها را سریع‌تر و با تست تسلط رد کنید.",
       items: [
         {
           kind: "multiple_choice",
@@ -3549,6 +3565,9 @@ const content: LanguageContent = {
           },
         ],
       },
+
+      // ---- A2 level exam (ar-a2.ts) ----
+      a2LevelExam,
     ],
   },
 };

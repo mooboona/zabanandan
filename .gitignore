@@ -69,3 +69,6 @@ db/tts-cache/
 # static export build artifacts
 .next-export/
 out/
+
+# DB backups (never in git)
+db/backups/

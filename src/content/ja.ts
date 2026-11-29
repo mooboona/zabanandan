@@ -1,8 +1,9 @@
-// Japanese content — N5 path (verified beginner content, です/ます polite style only).
+// Japanese content — N5 path (verified beginner content, です/ます polite style only) + A2 path (ja-a2.ts, merged below).
 // Levels N4–N2 are declared honestly as NOT yet available (spec 4).
 // No audio assets exist in v1 → written Hepburn romaji guidance only (spec 8).
 // Kana-first approach: N5 vocabulary is written in kana; kanji is intentionally minimal.
 import type { LanguageContent } from "@/lib/content/types";
+import { a2Vocab, a2Modules, a2Lessons, a2Dialogues, a2Culture, a2LevelExam } from "./ja-a2";
 
 const content: LanguageContent = {
   meta: {
@@ -15,6 +16,7 @@ const content: LanguageContent = {
     direction: "ltr",
     levels: [
       { id: "N5", label: { fa: "مقدماتی (JLPT N5)", en: "Beginner (JLPT N5)" }, available: true },
+      { id: "A2", label: { fa: "پیش‌متوسط (A2)", en: "Elementary (A2)" }, available: true },
       { id: "N4", label: { fa: "پیش‌متوسط (JLPT N4)", en: "Elementary (JLPT N4)" }, available: false },
       { id: "N3", label: { fa: "متوسط (JLPT N3)", en: "Intermediate (JLPT N3)" }, available: false },
       { id: "N2", label: { fa: "متوسط پیشرفته (JLPT N2)", en: "Upper-intermediate (JLPT N2)" }, available: false },
@@ -28,6 +30,9 @@ const content: LanguageContent = {
   },
 
   vocab: [
+    // ---- A2 vocabulary (ja-a2.ts) ----
+    ...a2Vocab,
+
     // greetings
     { id: "ja-a1-w001", term: "おはよう", meaningFa: "صبح بخیر (خودمانی)", pronunciation: "ohayō (اُهایُو)", pos: "interj", level: "N5", topic: "greetings", noteFa: "شکل مؤدبانه‌تر: おはよう ございます.", related: ["おはよう ございます"] },
     { id: "ja-a1-w002", term: "こんにちは", meaningFa: "سلام (در طول روز)", pronunciation: "kon'nichiwa (کون‌نیچیوا)", pos: "interj", level: "N5", topic: "greetings", example: { text: "こんにちは、アリさん。", fa: "سلام علی!" } },
@@ -334,6 +339,9 @@ const content: LanguageContent = {
       descriptionFa: "پیشنهاد با ましょう، دعوت مؤدبانه با ませんか و درخواست اجازه با الگوی …ても いいですか؛ گام نخست ورود به شکل て.",
       lessonIds: ["ja-a1-m9-l1", "ja-a1-m9-l2", "ja-a1-m9-l3"],
     },
+
+    // ---- A2 modules (ja-a2.ts) ----
+    ...a2Modules,
   ],
 
   lessons: [
@@ -3281,6 +3289,8 @@ const content: LanguageContent = {
         },
       ],
     },
+    // ---- A2 lessons (ja-a2.ts) — appended AFTER A1 so «next lesson» flows A1 → A2 ----
+    ...a2Lessons,
   ],
 
   dialogues: [
@@ -3325,6 +3335,9 @@ const content: LanguageContent = {
       ],
       exerciseIds: ["ja-a1-e033", "ja-a1-e034"],
     },
+
+    // ---- A2 structured dialogues (ja-a2.ts) ----
+    ...a2Dialogues,
   ],
 
   dialogExercises: [],
@@ -3351,11 +3364,14 @@ const content: LanguageContent = {
       topic: "customs",
       bodyFa: "فروشگاه‌های コンビニ (konbini) شبانه‌روز بازند و بخشی جدایی‌ناپذیر زندگی روزمره‌اند: غذای تازه‌ی ارزان، لوازم، کپی، پرداخت قبض و حتی دستگاه خودپرداز. کارمندان هنگام ورود می‌گویند «いらっしゃいませ» (خوش آمدید) و پاسخ دادن به آن لازم نیست. در صندوق، سینی کوچکی برای گذاشتن پول یا کارت هست؛ گذاشتن پول در سینی، نه در دست کارمند، عرف است.",
     },
+
+    // ---- A2 culture notes (ja-a2.ts) ----
+    ...a2Culture,
   ],
 
   tests: {
     placement: {
-      noteFa: "این آزمون کوتاه شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. فعلاً فقط مسیر N5 (مقدماتی) فعال است؛ اگر این پرسش‌ها برایتان ساده بودند، می‌توانید درس‌ها را سریع‌تر بگذرانید. سطوح N4 تا N2 به‌زودی و پس از تأیید محتوا اضافه می‌شوند.",
+      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای A1 (N5) و A2 ژاپنی فعال‌اند؛ اگر پاسخ‌ها آسان بود، می‌توانید درس‌ها را سریع‌تر بگذرانید. سطوح N4 تا N2 به‌زودی و پس از تأیید محتوا اضافه می‌شوند.",
       items: [
         {
           kind: "multiple_choice",
@@ -3549,6 +3565,9 @@ const content: LanguageContent = {
           },
         ],
       },
+
+      // ---- A2 level exam (ja-a2.ts) ----
+      a2LevelExam,
     ],
   },
 };
