@@ -33,14 +33,11 @@ function lsSet(key: string, value: string) {
 // ------------------------------- content -----------------------------------
 
 export async function loadContent(code: string): Promise<LanguageContent | null> {
+  // fix 17: cache-first served STALE course content after content updates (B2
+  // modules invisible because cached module levels pointed at an old level id).
+  // Now network-first like SW v2 for navigations: fresh content whenever online,
+  // cached copy only as the offline fallback (corrupted cache → refetch).
   const cached = lsGet(CONTENT_PREFIX + code);
-  if (cached) {
-    try {
-      return JSON.parse(cached) as LanguageContent;
-    } catch {
-      /* corrupted cache → refetch */
-    }
-  }
   try {
     // via the api client (Bearer token + demo backend) — a raw fetch broke in
     // cookie-blocked and static-demo environments (fix 13, mirrors fix 10)
@@ -49,6 +46,13 @@ export async function loadContent(code: string): Promise<LanguageContent | null>
     lsSet(CONTENT_PREFIX + code, JSON.stringify(body.content));
     return body.content;
   } catch {
+    if (cached) {
+      try {
+        return JSON.parse(cached) as LanguageContent;
+      } catch {
+        /* corrupted cache → give up */
+      }
+    }
     return null;
   }
 }
