@@ -49,7 +49,7 @@ A2 wave 1/4 DONE + static demo built. Owner directives now active: fully autonom
 
 ## Incomplete / Not Started
 
-- [x] GitHub Pages deployment — see Completed (demo mode); live link verified before reporting to owner.
+- [x] GitHub Pages deployment LIVE: https://mooboona.github.io/zabanandan/ (repo made public — required for Pages on a free account; secrets never tracked, remote history clean). Deployed via gh-pages branch + .nojekyll (Jekyll was excluding the underscore-prefixed `_next/` assets — classic gotcha, diagnosed via live 404 on one chunk). Live E2E: register → enroll en → A2 lesson → exercises graded «درست!» → reload persists; zero console errors.
 - [ ] A2 waves 2–4 for the remaining 6 languages (es+tr, ja+ar, zh+ru) — same create→E2E→debug→push loop, two languages per wave.
 - [ ] Deployment to external hosting (owner decision documented in DEPLOYMENT.md when written).
 - [ ] Admin panel polish if gaps found.
