@@ -8,13 +8,13 @@
 
 ## Summary in Persian (خلاصه برای مالک)
 
-وضعیت نهایی این مرحله: موج ۱ سطح B1 کامل شد (فرانسه + انگلیسی) — فرانسه و انگلیسی الان ۹۰ درس دارند (A1+A2+B1)، مجموع کل ۸ زبان ۵۴۰ درس است. موج دوم B1 (اسپانیایی + ترکی) در جریان است. سطح‌های B2 به بالا صادقانه «در حال ساخت»‌اند.
+وضعیت نهایی این مرحله: موج ۲ سطح B1 کامل شد (اسپانیایی + ترکی) — الان چهار زبان (فرانسه، انگلیسی، اسپانیایی، ترکی) ۹۰ درس دارند (A1+A2+B1) و مجموع کل ۸ زبان ۶۰۰ درس است. موج سوم B1 (ژاپنی + عربی) در جریان است. سطح‌های B2 به بالا صادقانه «در حال ساخت»‌اند.
 
 ---
 
 ## Current Phase
 
-B1 WAVE 1 COMPLETE (fr+en): 30 lessons + 90 vocab + 2 dialogues + 2 culture + B1 exam each, wired additively (A1/A2 byte-untouched), fr/en now 90 lessons each (8 langs total 540). Validated 8/8, tsc+eslint clean, api-checkup 47/47 (fr/en expectations → 90), browser E2E PASS (full en-b1 walk + fr surface check), committed 86920cd, pushed main, Pages rebuilt + live-verified (B1 chunks in deployed bundle). NEXT: B1 wave 2 (es+tr), then waves 3-4 (ja+ar, zh+ru).
+B1 WAVE 2 COMPLETE (es+tr): es/tr now 90 lessons each (4 langs at B1, total 600). Validated 8/8 (es 393 vocab/364 ex; tr 391/338), tsc+eslint clean, checkup 47/47, browser E2E PASS (es full walk + reload persistence + DB rows; tr walk + exams), committed c7b915c, pushed, Pages rebuilt (gh-pages b206928) + live-verified (es/tr B1 ids in deployed chunk). NEXT: B1 wave 3 (ja+ar), then wave 4 (zh+ru).
 
 ## Completed
 
@@ -52,10 +52,12 @@ B1 WAVE 1 COMPLETE (fr+en): 30 lessons + 90 vocab + 2 dialogues + 2 culture + B1
 
 - [x] B1 wave 1 (2026-11-30, «ادامه بده و متوقف نشو»): src/content/fr-b1.ts (1205 lines) + en-b1.ts (696 lines) via 2 parallel subagents, audited/completed to spec. Per language: 30 lessons / 10 modules (fr: connectors, imparfait↔PC narrative, plus-que-parfait, conditionnel, y/en + double pronouns, relatives qui/que/où/dont, cause/consequence + bien que, travel/complaints + apartment ads, work/interview/studies, opinion + formal email capstone; en: narrative review, present perfect vs past simple, 1st/2nd conditionals, modals of obligation/advice, relative clauses, advanced linking, travel/problems, work/interview/emails, opinion/discussion, B1 capstone), 90 vocab (IPA + fa transliteration, examples/notes), dialogues dlg-06 «مشکل در هتل» + dlg-07 «مصاحبه‌ی کاری», culture cul-04/05, B1 exam 4 sections pass 70. Wired into fr.ts/en.ts additively; B1 available:true; placement noteFa → «مسیرهای A1، A2 و B1 … فعال‌اند»; «در حال ساخت» now lists B2+ only. api-checkup fr/en → 90. Validator 8/8 (fr 376 vocab/354 ex; en 384/339); tsc 0 src errors; eslint clean; 47/47 PASS. Browser E2E (fresh b1wave_check, deleted after): en course → 10 B1 modules render → en-b1-m0-l0 full walk (fill First «درست!», word_order 12 tiles «درست!» — fix-12 regression PASS on B1, matching «درست!») → completion summary → RELOAD persists (COMPLETED, «تمرین دوباره», 1/90) → DB rows verified (LessonProgress COMPLETED, 4 VocabCards, 3 ExerciseAttempts, LESSON event) → tests tab lists A1/A2/B1 exams; fr course: placement note «مسیرهای A1، A2 و B1 فرانسه فعال‌اند», 10 B1 modules, fr-b1-m0-l0 opens and renders Persian+French+SpeakButton. No new bugs. Pushed 86920cd; Pages rebuilt → build "built", live 200, fr-b1/en-b1 ids present in deployed chunk a55f652247b8577b.js. NOTE: sandbox reset had stripped the gh token from .git/config remote — restored from .env before push (known recurring issue).
 
+- [x] B1 wave 2 (2026-11-30): src/content/es-b1.ts (2382 lines) + tr-b1.ts (2232 lines) via 2 parallel subagents (each audited/fixed to spec incl. reading-text self-containment + vowel-harmony correctness). Per language: 30 lessons/10 modules (es: indefinido↔imperfecto narrative, pluscuamperfecto, condicional + si, double object pronouns se lo/me la, relatives que/quien/donde/lo que, cause/consequence + aunque, travel/complaints/rent ads, work/interview/university, opinion + formal email capstone; tr: -di/-miş narrative, -iyordu/-abiliyordu, conditionals -se/-sa + olsaydı…olurdu, -erek/-dığında/-ince/-madan önce, cause -dığı için/-e rağmen, çünkü/bu yüzden/-dikçe, travel/complaints/rent ads, work/interview/university, opinion + formal email capstone), 90 vocab each, dlg-06/07 (hotel complaint + job interview), cul-04/05 (bureaucracy ayuntamiento-cita previa / nüfus müdürlüğü-e-Devlet + formal email conventions), B1 exam 4 sections pass 70. Wired additively; B1 available:true; placement notes → «A1، A2 و B1 … فعال‌اند»; api-checkup es/tr → 90. Validator 8/8; tsc 0 src errors; eslint clean; 47/47 PASS. Browser E2E (fresh b1w2_check, deleted after; mobi/sara_test kept): es full walk (MCQ luego «درست!», word_order Luego fui a Sevilla en tren «درست!») → completion → RELOAD persists (تمرین دوباره, 1/90) → tests tab A1/A2/B1 → DB rows (COMPLETED, 5 cards, 2 attempts); tr: 10 B1 modules render, tr-b1-m0-l0 walk (fill sonra «درست!», word_order Ondan sonra eve döndük «درست!») → completion → tests tab A1/A2/B1. Dashboard level badge shows «A1, A2, B1». No new bugs. Pushed c7b915c; Pages rebuilt → gh-pages b206928, live 200, es/tr B1 ids verified in deployed chunk db124c76b6732afc.js. LESSON LEARNED: build-static.sh wipes out/ incl. its .git — each Pages deploy must re-init out/.git (first attempt this wave silently resolved to the source repo; caught via live chunk check and redeployed).
+
 ## Incomplete / Not Started
 
 - [x] GitHub Pages deployment LIVE: https://mooboona.github.io/zabanandan/ (repo made public — required for Pages on a free account; secrets never tracked, remote history clean). Deployed via gh-pages branch + .nojekyll (Jekyll was excluding the underscore-prefixed `_next/` assets — classic gotcha, diagnosed via live 404 on one chunk). Live E2E: register → enroll en → A2 lesson → exercises graded «درست!» → reload persists; zero console errors.
-- [ ] B1 waves 2-4 (es+tr, ja+ar, zh+ru — wave 1 fr+en DONE; same additive pattern; each wave validated + E2E'd + pushed + Pages-synced).
+- [ ] B1 waves 3-4 (ja+ar, then zh+ru — waves 1-2 fr/en/es/tr DONE; same additive pattern; each wave validated + E2E'd + pushed + Pages-synced).
 - [ ] B2+ levels (after B1 completes — honest placeholders remain).
 - [ ] Deployment to external hosting (owner decision documented in DEPLOYMENT.md when written).
 - [ ] Admin panel polish if gaps found.
@@ -102,6 +104,10 @@ Honest note on TTS quality: audio is real speech in all 8 languages and plays co
 | B1 wave 1: DB rows | progress + 4 cards + 3 attempts + event | all rows verified | PASS |
 | B1 wave 1: validator 8/8 + checkup 47/47 | clean | clean | PASS |
 | B1 wave 1: Pages live + B1 chunks deployed | 200 + ids in bundle | 200 + a55f652… contains both | PASS |
+| B1 wave 2: es-b1-m0-l0 walk + reload persistence | graded + COMPLETED | «درست!»×2 + 1/90 + B1 exam | PASS |
+| B1 wave 2: tr-b1-m0-l0 walk + exams tab | graded + B1 exam listed | «درست!»×2 + A1/A2/B1 | PASS |
+| B1 wave 2: validator 8/8 + checkup 47/47 | clean | clean (es/tr → 90) | PASS |
+| B1 wave 2: Pages live + es/tr B1 ids | 200 + ids in bundle | db124c76… contains both | PASS |
 
 ## Current Technical Decisions
 
@@ -112,7 +118,7 @@ Honest note on TTS quality: audio is real speech in all 8 languages and plays co
 
 ## Repository Status
 
-- Remote: `github.com/mooboona/zabanandan`, `main` HEAD 86920cd (B1 wave 1 fr+en), `gh-pages` synced (Pages demo live, B1 included). NOTE: sandbox resets strip the gh token from .git/config remote — restore with `git remote set-url origin https://mooboona:<GITHUB_TOKEN>@github.com/mooboona/zabanandan.git` before pushing.
+- Remote: `github.com/mooboona/zabanandan`, `main` HEAD c7b915c (B1 wave 2 es+tr), `gh-pages` b206928 (Pages demo live, B1 waves 1-2 included). NOTE: sandbox resets strip the gh token from .git/config remote — restore with `git remote set-url origin https://mooboona:<GITHUB_TOKEN>@github.com/mooboona/zabanandan.git` before pushing.
 - PUSHED 2026-11-29. Security incident handled BEFORE push: `.env` was tracked in old local history (never pushed); history rebuilt as a single clean commit (orphan branch); `.env` now gitignored + untracked; GitHub API confirms `.env` is Not Found on the remote. No credential rotation needed since nothing was ever transmitted.
 
 ## Deployment Status
@@ -125,7 +131,7 @@ Honest note on TTS quality: audio is real speech in all 8 languages and plays co
 
 ## Exact Next Development Tasks
 
-1. B1 waves 2-4 (es+tr → ja+ar → zh+ru) — IN PROGRESS (wave 2 started).
+1. B1 waves 3-4 (ja+ar → zh+ru) — IN PROGRESS (wave 3 started).
 2. Owner spot-checks pronunciation quality per language; switch voices via `VOICE_BY_LANG` if requested.
 3. Deployment decision + DEPLOYMENT.md.
 
@@ -135,4 +141,4 @@ Honest note on TTS quality: audio is real speech in all 8 languages and plays co
 
 ## Last Report
 
-2026-11-30 (9) — B1 wave 1 (fr+en) created/validated/E2E'd/pushed/Pages-synced: fr+en now 90 lessons each; no new bugs; remote token restored after sandbox strip. 2026-11-30 (8) — A2 wave 4 (zh+ru) created/E2E'd/pushed; fixes 15–16 found/fixed/verified/shipped; Pages synced + live-verified. A2 phase COMPLETE (8 langs × A1+A2). Telegram reports OK. 2026-11-30 (7) — A2 wave 3 (ja+ar) created/E2E'd/pushed; Pages synced + live-verified. Sandbox-reset incident handled and disclosed (env + DB + git lineage recovered; new recovery codes delivered). Telegram reports OK. 2026-11-30 (6) — A2 wave 2 (es+tr) created/E2E'd/pushed; Pages demo rebuilt, synced, live-verified. No new bugs. Telegram report OK. 2026-11-30 (5) — A2 wave 1 (fr+en) authored/tested/pushed (fix 12 found in E2E), then GitHub Pages demo built, deployed LIVE, E2E-verified on the live site with fixes 13–14. 2026-11-29 (4) — Owner asked for lesson-wide pronunciation audio, then the next phase. Shipped /api/tts + SpeakButton everywhere words appear; verified all 8 languages + real in-browser playback. 3 more bugs found & fixed en route (mixed-text TTS, iframe review queue, scroll reset). Test accounts cleaned; 47/47 API regression PASS. THEN pushed the milestone to GitHub with a rebuilt clean history after discovering .env was tracked locally (never pushed; remote verified clean). Reports sent in Persian (Telegram, OK).
+2026-11-30 (10) — B1 wave 2 (es+tr) created/validated/E2E'd/pushed/Pages-synced: es+tr now 90 lessons each (600 total); no new bugs; Pages deploy required out/.git re-init (lesson learned). 2026-11-30 (9) — B1 wave 1 (fr+en) created/validated/E2E'd/pushed/Pages-synced: fr+en now 90 lessons each; no new bugs; remote token restored after sandbox strip. 2026-11-30 (8) — A2 wave 4 (zh+ru) created/E2E'd/pushed; fixes 15–16 found/fixed/verified/shipped; Pages synced + live-verified. A2 phase COMPLETE (8 langs × A1+A2). Telegram reports OK. 2026-11-30 (7) — A2 wave 3 (ja+ar) created/E2E'd/pushed; Pages synced + live-verified. Sandbox-reset incident handled and disclosed (env + DB + git lineage recovered; new recovery codes delivered). Telegram reports OK. 2026-11-30 (6) — A2 wave 2 (es+tr) created/E2E'd/pushed; Pages demo rebuilt, synced, live-verified. No new bugs. Telegram report OK. 2026-11-30 (5) — A2 wave 1 (fr+en) authored/tested/pushed (fix 12 found in E2E), then GitHub Pages demo built, deployed LIVE, E2E-verified on the live site with fixes 13–14. 2026-11-29 (4) — Owner asked for lesson-wide pronunciation audio, then the next phase. Shipped /api/tts + SpeakButton everywhere words appear; verified all 8 languages + real in-browser playback. 3 more bugs found & fixed en route (mixed-text TTS, iframe review queue, scroll reset). Test accounts cleaned; 47/47 API regression PASS. THEN pushed the milestone to GitHub with a rebuilt clean history after discovering .env was tracked locally (never pushed; remote verified clean). Reports sent in Persian (Telegram, OK).
