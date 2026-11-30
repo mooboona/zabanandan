@@ -59,7 +59,7 @@ check("unknown language rejected (4xx)", badLang.status >= 400 && badLang.status
 
 // ---------- 3. Content ----------
 // C2 WAVE 1 (fr+en): 180 lessons each; the other six languages ship A1..C1 (150).
-const EXPECTED_LESSONS: Record<string, number> = { fr: 180, en: 180, es: 180, tr: 180, ja: 150, ar: 150, zh: 150, ru: 150 };
+const EXPECTED_LESSONS: Record<string, number> = { fr: 180, en: 180, es: 180, tr: 180, ja: 180, ar: 180, zh: 150, ru: 150 };
 for (const code of ["fr", "en", "es", "tr", "ja", "ar", "zh", "ru"]) {
   const c = await req("GET", `/api/content/${code}`, token);
   const n = c.data?.content?.lessons?.length;
