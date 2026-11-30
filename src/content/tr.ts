@@ -1,11 +1,12 @@
 // Turkish (Istanbul) content — A1 path + A2 path (tr-a2.ts) + B1 path (tr-b1.ts) + B2 (tr-b2.ts) + C1 (tr-c1.ts), all merged below.
-// Only C2 remains honestly "در حال ساخت" (spec 4).
+// All six levels A1..C2 are now available.
 // No audio assets exist in v1 → written pronunciation guidance only (spec 8).
 import type { LanguageContent } from "@/lib/content/types";
 import { a2Vocab, a2Modules, a2Lessons, a2Dialogues, a2Culture, a2LevelExam } from "./tr-a2";
 import { b1Vocab, b1Modules, b1Lessons, b1Dialogues, b1Culture, b1LevelExam } from "./tr-b1";
 import { b2Vocab, b2Modules, b2Lessons, b2Dialogues, b2Culture, b2LevelExam } from "./tr-b2";
 import { c1Vocab, c1Modules, c1Lessons, c1Dialogues, c1Culture, c1LevelExam } from "./tr-c1";
+import { c2Vocab, c2Modules, c2Lessons, c2Dialogues, c2Culture, c2LevelExam } from "./tr-c2";
 
 const content: LanguageContent = {
   meta: {
@@ -22,6 +23,7 @@ const content: LanguageContent = {
       { id: "B1", label: { fa: "متوسط (B1)", en: "Intermediate (B1)" }, available: true },
       { id: "B2", label: { fa: "متوسط پیشرفته (B2)", en: "Upper-intermediate (B2)" }, available: true },
       { id: "C1", label: { fa: "پیشرفته (C1)", en: "Advanced (C1)" }, available: true },
+      { id: "C2", label: { fa: "تسلط (C2)", en: "Mastery (C2)" }, available: true },
     ],
     tutor: {
       name: "Elif",
@@ -43,6 +45,9 @@ const content: LanguageContent = {
 
     // ---- C1 vocabulary (tr-c1.ts) ----
     ...c1Vocab,
+
+    // ---- C2 vocabulary (tr-c2.ts) ----
+    ...c2Vocab,
     // greetings & politeness
     { id: "tr-a1-w001", term: "merhaba", meaningFa: "سلام (در هر زمان)", pronunciation: "مِرَحَبا", pos: "interj", level: "A1", topic: "greetings", example: { text: "Merhaba! Nasılsın?", fa: "سلام! حالت چطوره؟" } },
     { id: "tr-a1-w002", term: "günaydın", meaningFa: "صبح بخیر", pronunciation: "گون‌آی‌دِن", pos: "interj", level: "A1", topic: "greetings", example: { text: "Günaydın, öğretmenim!", fa: "صبح بخیر، استاد!" } },
@@ -395,6 +400,9 @@ const content: LanguageContent = {
 
     // ---- C1 modules (tr-c1.ts) ----
     ...c1Modules,
+
+    // ---- C2 modules (tr-c2.ts) ----
+    ...c2Modules,
   ],
 
   lessons: [
@@ -3305,6 +3313,9 @@ const content: LanguageContent = {
 
     // ---- C1 lessons (tr-c1.ts) ----
     ...c1Lessons,
+
+    // ---- C2 lessons (tr-c2.ts) ----
+    ...c2Lessons,
   ],
 
   dialogues: [
@@ -3362,6 +3373,9 @@ const content: LanguageContent = {
 
     // ---- C1 structured dialogues (tr-c1.ts) ----
     ...c1Dialogues,
+
+    // ---- C2 structured dialogues (tr-c2.ts) ----
+    ...c2Dialogues,
   ],
 
   dialogExercises: [],
@@ -3399,11 +3413,14 @@ const content: LanguageContent = {
 
     // ---- C1 culture notes (tr-c1.ts) ----
     ...c1Culture,
+
+    // ---- C2 culture notes (tr-c2.ts) ----
+    ...c2Culture,
   ],
 
   tests: {
     placement: {
-      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای A1 تا C1 ترکی فعال‌اند؛ اگر همه را درست جواب دادید و ترکی برایتان آسان بود، می‌توانید درس‌ها را سریع‌تر و با تست تسلط رد کنید.",
+      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای A1 تا C2 ترکی فعال‌اند؛ اگر همه را درست جواب دادید و ترکی برایتان آسان بود، می‌توانید درس‌ها را سریع‌تر و با تست تسلط رد کنید.",
       items: [
         {
           kind: "multiple_choice",
@@ -3606,6 +3623,9 @@ const content: LanguageContent = {
 
       // ---- C1 level exam (tr-c1.ts) ----
       c1LevelExam,
+
+      // ---- C2 level exam (tr-c2.ts) ----
+      c2LevelExam,
     ],
   },
 };

@@ -7,6 +7,7 @@ import { a2Vocab, a2Modules, a2Lessons, a2Dialogues, a2Culture, a2LevelExam } fr
 import { b1Vocab, b1Modules, b1Lessons, b1Dialogues, b1Culture, b1LevelExam } from "./es-b1";
 import { b2Vocab, b2Modules, b2Lessons, b2Dialogues, b2Culture, b2LevelExam } from "./es-b2";
 import { c1Vocab, c1Modules, c1Lessons, c1Dialogues, c1Culture, c1LevelExam } from "./es-c1";
+import { c2Vocab, c2Modules, c2Lessons, c2Dialogues, c2Culture, c2LevelExam } from "./es-c2";
 
 const content: LanguageContent = {
   meta: {
@@ -23,6 +24,7 @@ const content: LanguageContent = {
       { id: "B1", label: { fa: "متوسط (B1)", en: "Intermediate (B1)" }, available: true },
       { id: "B2", label: { fa: "متوسط پیشرفته (B2)", en: "Upper-intermediate (B2)" }, available: true },
       { id: "C1", label: { fa: "پیشرفته (C1)", en: "Advanced (C1)" }, available: true },
+      { id: "C2", label: { fa: "تسلط (C2)", en: "Mastery (C2)" }, available: true },
     ],
     tutor: {
       name: "Lucía",
@@ -44,6 +46,9 @@ const content: LanguageContent = {
 
     // ---- C1 vocabulary (es-c1.ts) ----
     ...c1Vocab,
+
+    // ---- C2 vocabulary (es-c2.ts) ----
+    ...c2Vocab,
     // greetings & survival basics
     { id: "es-a1-w001", term: "hola", meaningFa: "سلام", pronunciation: "[ˈola] اُلا", pos: "interj", level: "A1", topic: "greetings", example: { text: "¡Hola! ¿Cómo estás?", fa: "سلام! حالت چطوره؟" } },
     { id: "es-a1-w002", term: "buenos días", meaningFa: "روز بخیر (تا ظهر)", pronunciation: "[ˈbwenos ˈðias] بوِنوس دیاس", pos: "phrase", level: "A1", topic: "greetings" },
@@ -374,6 +379,9 @@ const content: LanguageContent = {
 
     // ---- C1 modules (es-c1.ts) ----
     ...c1Modules,
+
+    // ---- C2 modules (es-c2.ts) ----
+    ...c2Modules,
   ],
 
   lessons: [
@@ -3230,6 +3238,9 @@ const content: LanguageContent = {
 
     // ---- C1 lessons (es-c1.ts) ----
     ...c1Lessons,
+
+    // ---- C2 lessons (es-c2.ts) ----
+    ...c2Lessons,
   ],
 
   dialogues: [
@@ -3285,6 +3296,9 @@ const content: LanguageContent = {
 
     // ---- C1 structured dialogues (es-c1.ts) ----
     ...c1Dialogues,
+
+    // ---- C2 structured dialogues (es-c2.ts) ----
+    ...c2Dialogues,
   ],
 
   dialogExercises: [],
@@ -3322,11 +3336,14 @@ const content: LanguageContent = {
 
     // ---- C1 culture notes (es-c1.ts) ----
     ...c1Culture,
+
+    // ---- C2 culture notes (es-c2.ts) ----
+    ...c2Culture,
   ],
 
   tests: {
     placement: {
-      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای A1 تا C1 اسپانیایی فعال‌اند؛ اگر پاسخ‌ها آسان بود، می‌توانید درس‌ها را سریع‌تر بگذرانید و در آزمون سطح قبول شوید.",
+      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای A1 تا C2 اسپانیایی فعال‌اند؛ اگر پاسخ‌ها آسان بود، می‌توانید درس‌ها را سریع‌تر بگذرانید و در آزمون سطح قبول شوید.",
       items: [
         {
           kind: "multiple_choice",
@@ -3531,6 +3548,9 @@ const content: LanguageContent = {
 
       // ---- C1 level exam (es-c1.ts / fr-c1.ts / en-c1.ts pattern) ----
       c1LevelExam,
+
+      // ---- C2 level exam (es-c2.ts) ----
+      c2LevelExam,
     ],
   },
 };
