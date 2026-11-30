@@ -144,12 +144,12 @@ Honest note on TTS quality: audio is real speech in all 8 languages and plays co
 
 ## Repository Status
 
-- Remote: `github.com/mooboona/zabanandan`, `main` HEAD = C2 PHASE COMPLETE commit abcb170, `gh-pages` = Pages demo (A1..C2 ALL 8 languages, 1440 lessons) (Pages demo live: https://mooboona.github.io/zabanandan/ , A1..B2 all 8 + A1..C1 fr/en). NOTE: a cron job auto-commits the working tree («…-cron»/UUID messages) — if it sweeps real work, amend the message before pushing (`git commit --amend -m "…"` while unpushed). Sandbox resets strip the gh token from .git/config remote AND may wipe the DB AND .env — restore .env from /tmp/my-project/.env snapshot, restore remote from .env, re-bootstrap mobi via /api/auth/bootstrap with ADMIN_SETUP_KEY; new recovery codes must be Telegram-delivered. PAGES PLAYBOOK: deploy must include .nojekyll — now shipped via public/ so `scripts/build-static.sh` output always contains it; after pushing gh-pages, verify a chunk URL returns 200 AND contains the new content ids before reporting done (Pages propagation can take minutes; check builds/latest via API).
+- Remote: `github.com/mooboona/zabanandan`, `main` HEAD = 6c650dc (content polish + DEPLOYMENT.md, on top of C2 PHASE COMPLETE abcb170), `gh-pages` = 6e18a99 Pages demo (A1..C2 ALL 8 languages, 1440 lessons) (Pages demo live: https://mooboona.github.io/zabanandan/ , A1..C2 all 8). LESSON: sandbox resets can roll the LOCAL gh-pages ref back while origin is ahead — always `git fetch origin gh-pages && git branch -f gh-pages origin/gh-pages` and `git ls-remote` before judging deploy state. NOTE: a cron job auto-commits the working tree («…-cron»/UUID messages) — if it sweeps real work, amend the message before pushing (`git commit --amend -m "…"` while unpushed). Sandbox resets strip the gh token from .git/config remote AND may wipe the DB AND .env — restore .env from /tmp/my-project/.env snapshot, restore remote from .env, re-bootstrap mobi via /api/auth/bootstrap with ADMIN_SETUP_KEY; new recovery codes must be Telegram-delivered. PAGES PLAYBOOK: deploy must include .nojekyll — now shipped via public/ so `scripts/build-static.sh` output always contains it; after pushing gh-pages, verify a chunk URL returns 200 AND contains the new content ids before reporting done (Pages propagation can take minutes; check builds/latest via API).
 - PUSHED 2026-11-29. Security incident handled BEFORE push: `.env` was tracked in old local history (never pushed); history rebuilt as a single clean commit (orphan branch); `.env` now gitignored + untracked; GitHub API confirms `.env` is Not Found on the remote. No credential rotation needed since nothing was ever transmitted.
 
 ## Deployment Status
 
-- Not deployed externally yet. Preview panel only. Final report (spec 30B) will include the 12 required items once a verified deployable milestone exists.
+- LIVE on GitHub Pages (static demo export, A1..C2 × 8 = 1440 lessons): https://mooboona.github.io/zabanandan/ — deploy pipeline + production paths documented in DEPLOYMENT.md. Full-stack (API+DB) production deploy remains an owner decision (Vercel+Postgres or VPS+SQLite paths pre-documented).
 
 ## Required External Actions (no secrets)
 
@@ -157,15 +157,17 @@ Honest note on TTS quality: audio is real speech in all 8 languages and plays co
 
 ## Exact Next Development Tasks
 
-1. Content pipeline COMPLETE (A1..C2 × 8). Next candidates (owner decision): richer media (audio), new features, or content refinement.
+1. Content pipeline COMPLETE (A1..C2 × 8) + content polish COMPLETE (0 validator warnings × 8). Next candidates (owner decision): richer media, new features, or production deploy of the full-stack app.
 2. Owner spot-checks pronunciation quality per language; switch voices via `VOICE_BY_LANG` if requested.
-3. Deployment decision + DEPLOYMENT.md.
+3. DONE: DEPLOYMENT.md written (pipeline + production paths + env + health checklist).
 
 ## Last Periodic Report
 
 2026-11-29 12:42 UTC — sent via Telegram (OK). Content: B1 wave 1 (fr+en, 90 lessons each) reported as latest completed milestone since last periodic report; B1 wave 2 in progress (es-b1.ts ~half authored, tr-b1.ts not started); validator 8/8 + api-checkup 47/47; no new bugs; no owner action required (pronunciation spot-check still welcome); next: finish es+tr B1, then ja+ar, then zh+ru.
 
 ## Last Report
+
+2026-11-30 (20) — «ادامه بده متوقف نشو / دیباگ کن / تلگرام گزارش بده»: content-polish wave shipped. Found & fixed 36 exercises missing explanationFa (fr7/en3/es2/tr5/ja3/ar4/zh5/ru7 — 4 parallel subagents R1-a..d) → validator now 0 warnings across ALL 8 (was 36). Post-reset #5 health re-proven: checkup 47/47; fr-C2 journey re-run via API (register→enroll fr→attempt→complete) + SQLite rows verified (LessonProgress COMPLETED lastScore=100, ExerciseAttempt=1, cascade cleanup) — fixed 2 script bugs en route (await fetch, langCode/COMPLETED casing). DEBUG CATCH: local gh-pages ref had been rolled back to C1 (eed5459) by sandbox while origin/gh-pages = 1589139 (C2 live) — ref re-synced; ls-remote verified. DEPLOYMENT.md written (Pages pipeline + verify playbook, Vercel/VPS production paths, env table, health checklist). Pushed d06c1d3 (polish, 20 files +36) + 6c650dc (DEPLOYMENT.md); Pages rebuilt → 6e18a99; live chunk 291929d35584029f.js verified 200 + contains new strings. Browser E2E: fresh user walked fr-a1-m1-l2 «ضمایر و فعل être» — graded multiple_choice/fill(word_order)/writing (self-assess flow) all «درست!» with explanations rendering; fr-a1-e011's NEW explanation visible after بررسی («چرا؟ برای «هستم» از suis…»). Test users cleaned (c2w1vfy×4, expl-e2e×1). Telegram report OK. tsc 0 (excl. examples/skills scaffold), eslint clean, dev.log clean.
 
 2026-11-30 (19) — «دیباگ کن، ادامه بده، متوقف نشو»: C2 PHASE COMPLETE — wave 4 (zh+ru) shipped; ALL 8 LANGUAGES now A1..C2 = 180 lessons each = 1440 lessons TOTAL. zh framed honestly as HSK 7-9 band; ru C2 ≈ ТРКИ-4. zh-c2.ts (1383 lines; subagent partial m0-m2 → finisher completed m3-m9 + extras cleanly) + ru-c2.ts (1337 lines; subagent authored vocab+modules only → finisher authored ALL 30 lessons + extras cleanly). Wired zh.ts/ru.ts additively (A1..C1 untouched); zh C2 row «تسلط (در حوصله‌ی HSK 7-9)»; ru C2 «تسلط (در حد ТРКИ-4)»; placement notes updated. Validator 8/8 (ALL 8 ×180; zh 180/712/687; ru 180/721/682); tsc 0; eslint clean; checkup 47/47 (all 8 → 180). Browser E2E (fresh c2w4check): zh-c2-m0-l0 walked → 3× «درست!» + DB COMPLETED 100/4 cards; ru-c2-m0-l0 walked → 3× «درست!» + COMPLETED 100/4 cards; reload persists («مرور کن (8)»); test user deleted. Pushed abcb170; gh-pages 1589139; live chunk 6f0909322078b001.js verified containing zh-c2-m0-l0 + ru-c2-m0-l0 + fr-c2-m0-l0. Telegram milestone report OK. CONTENT PIPELINE COMPLETE: A1..C2 × 8 languages.
 
