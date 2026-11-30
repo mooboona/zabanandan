@@ -8,7 +8,7 @@
 
 ## Summary in Persian (خلاصه برای مالک)
 
-وضعیت نهایی این مرحله: فاز C1 کامل شد! هر ۸ زبان (فرانسه، انگلیسی، اسپانیایی، ترکی، ژاپنی، عربی، چینی، روسی) حالا مسیر کامل A1 تا C1 دارند — هرکدام ۱۵۰ درس، مجموع ۱٬۲۰۰ درس. آزمون پایان سطح C1 برای هر ۸ زبان فعال است و در مرورگر تست شد. فاز C2 در جریان است: فرانسه، انگلیسی، اسپانیایی و ترکی تا C2 (تسلط) کامل‌اند — ۱۸۰ درس هرکدام (۷۲۰ درس). باقی‌مانده: C2 برای ژاپنی+عربی و چینی+روسی (دو موج). سایت روی GitHub Pages زنده است: https://mooboona.github.io/zabanandan/
+وضعیت نهایی این مرحله: فاز C1 کامل شد! هر ۸ زبان (فرانسه، انگلیسی، اسپانیایی، ترکی، ژاپنی، عربی، چینی، روسی) حالا مسیر کامل A1 تا C1 دارند — هرکدام ۱۵۰ درس، مجموع ۱٬۲۰۰ درس. آزمون پایان سطح C1 برای هر ۸ زبان فعال است و در مرورگر تست شد. فاز C2 هم کامل شد: هر ۸ زبان مسیر کامل A1 تا C2 دارند — هر زبان ۱۸۰ درس (مجموع ۱۴۴۰ درس). کل خط تولید محتوای پلتفرم (شش سطح × هشت زبان) تکمیل است. سایت روی GitHub Pages زنده است: https://mooboona.github.io/zabanandan/
 
 ---
 
@@ -144,7 +144,7 @@ Honest note on TTS quality: audio is real speech in all 8 languages and plays co
 
 ## Repository Status
 
-- Remote: `github.com/mooboona/zabanandan`, `main` HEAD = C2 wave 2 (es+tr) commit c694886, `gh-pages` = Pages demo (A1..C2 fr/en/es/tr + A1..C1 ja/ar/zh/ru) (Pages demo live: https://mooboona.github.io/zabanandan/ , A1..B2 all 8 + A1..C1 fr/en). NOTE: a cron job auto-commits the working tree («…-cron»/UUID messages) — if it sweeps real work, amend the message before pushing (`git commit --amend -m "…"` while unpushed). Sandbox resets strip the gh token from .git/config remote AND may wipe the DB AND .env — restore .env from /tmp/my-project/.env snapshot, restore remote from .env, re-bootstrap mobi via /api/auth/bootstrap with ADMIN_SETUP_KEY; new recovery codes must be Telegram-delivered. PAGES PLAYBOOK: deploy must include .nojekyll — now shipped via public/ so `scripts/build-static.sh` output always contains it; after pushing gh-pages, verify a chunk URL returns 200 AND contains the new content ids before reporting done (Pages propagation can take minutes; check builds/latest via API).
+- Remote: `github.com/mooboona/zabanandan`, `main` HEAD = C2 PHASE COMPLETE commit abcb170, `gh-pages` = Pages demo (A1..C2 ALL 8 languages, 1440 lessons) (Pages demo live: https://mooboona.github.io/zabanandan/ , A1..B2 all 8 + A1..C1 fr/en). NOTE: a cron job auto-commits the working tree («…-cron»/UUID messages) — if it sweeps real work, amend the message before pushing (`git commit --amend -m "…"` while unpushed). Sandbox resets strip the gh token from .git/config remote AND may wipe the DB AND .env — restore .env from /tmp/my-project/.env snapshot, restore remote from .env, re-bootstrap mobi via /api/auth/bootstrap with ADMIN_SETUP_KEY; new recovery codes must be Telegram-delivered. PAGES PLAYBOOK: deploy must include .nojekyll — now shipped via public/ so `scripts/build-static.sh` output always contains it; after pushing gh-pages, verify a chunk URL returns 200 AND contains the new content ids before reporting done (Pages propagation can take minutes; check builds/latest via API).
 - PUSHED 2026-11-29. Security incident handled BEFORE push: `.env` was tracked in old local history (never pushed); history rebuilt as a single clean commit (orphan branch); `.env` now gitignored + untracked; GitHub API confirms `.env` is Not Found on the remote. No credential rotation needed since nothing was ever transmitted.
 
 ## Deployment Status
@@ -157,7 +157,7 @@ Honest note on TTS quality: audio is real speech in all 8 languages and plays co
 
 ## Exact Next Development Tasks
 
-1. B2+ levels (only on owner go-ahead — B1 phase is complete).
+1. Content pipeline COMPLETE (A1..C2 × 8). Next candidates (owner decision): richer media (audio), new features, or content refinement.
 2. Owner spot-checks pronunciation quality per language; switch voices via `VOICE_BY_LANG` if requested.
 3. Deployment decision + DEPLOYMENT.md.
 
@@ -166,6 +166,8 @@ Honest note on TTS quality: audio is real speech in all 8 languages and plays co
 2026-11-29 12:42 UTC — sent via Telegram (OK). Content: B1 wave 1 (fr+en, 90 lessons each) reported as latest completed milestone since last periodic report; B1 wave 2 in progress (es-b1.ts ~half authored, tr-b1.ts not started); validator 8/8 + api-checkup 47/47; no new bugs; no owner action required (pronunciation spot-check still welcome); next: finish es+tr B1, then ja+ar, then zh+ru.
 
 ## Last Report
+
+2026-11-30 (19) — «دیباگ کن، ادامه بده، متوقف نشو»: C2 PHASE COMPLETE — wave 4 (zh+ru) shipped; ALL 8 LANGUAGES now A1..C2 = 180 lessons each = 1440 lessons TOTAL. zh framed honestly as HSK 7-9 band; ru C2 ≈ ТРКИ-4. zh-c2.ts (1383 lines; subagent partial m0-m2 → finisher completed m3-m9 + extras cleanly) + ru-c2.ts (1337 lines; subagent authored vocab+modules only → finisher authored ALL 30 lessons + extras cleanly). Wired zh.ts/ru.ts additively (A1..C1 untouched); zh C2 row «تسلط (در حوصله‌ی HSK 7-9)»; ru C2 «تسلط (در حد ТРКИ-4)»; placement notes updated. Validator 8/8 (ALL 8 ×180; zh 180/712/687; ru 180/721/682); tsc 0; eslint clean; checkup 47/47 (all 8 → 180). Browser E2E (fresh c2w4check): zh-c2-m0-l0 walked → 3× «درست!» + DB COMPLETED 100/4 cards; ru-c2-m0-l0 walked → 3× «درست!» + COMPLETED 100/4 cards; reload persists («مرور کن (8)»); test user deleted. Pushed abcb170; gh-pages 1589139; live chunk 6f0909322078b001.js verified containing zh-c2-m0-l0 + ru-c2-m0-l0 + fr-c2-m0-l0. Telegram milestone report OK. CONTENT PIPELINE COMPLETE: A1..C2 × 8 languages.
 
 2026-11-30 (18) — «دیباگ کن، ادامه بده»: C2 wave 2 (es+tr) shipped — es/tr now A1..C2 = 180 lessons each (1440 total across 4 languages). Subagents: first pass deadline-hit (es 498 lines to m2; tr 902 lines to m5) → fresh finisher subagents completed cleanly (es 1338; tr 1410 lines). Wired additively; es/tr levels arrays gained C2 row (available:true — they had none, unlike fr/en); placement notes «A1 تا C2». Validator 8/8 (es 180/723/684; tr 180/721/658); tsc/lint clean; checkup expectations es/tr → 180 → 47/47. Browser E2E: es-c2-m0-l0 + tr-c2-m0-l0 graded walks 3/3 «درست!», DB COMPLETED score 100 + 3 attempts + 4 cards each, reload persists («مرور کن (8)»), C2 exam «تسلط (C2)» listed. out/.git lost again → re-init + force push (known artifact). Pushed c694886; gh-pages 70b12e8; live chunk d64819e3a5221270.js verified containing es-c2-m0-l0 + tr-c2-m0-l0. Telegram OK. Next: C2 wave 3 (ja+ar).
 
