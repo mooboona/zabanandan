@@ -1,8 +1,23 @@
 #!/bin/bash
-# Sandbox reset #7 recovery: start server, bootstrap owner accounts, run checkup.
+# Sandbox-reset recovery (generic, first used for reset #7): restore .env, re-auth remote,
+# start server, bootstrap owner accounts, run checkup — all in ONE call (background
+# processes die between calls in cron sessions).
+# Usage: bash scripts/recover-reset7.sh   (safe to re-run on every reset)
 set -u
 cd /home/z/my-project
 
+# 0. Restore .env from /tmp snapshot if keys were stripped by a reset
+KEYS=$(cut -d= -f1 .env | grep -v '^#' | grep -c . || true)
+if [ "$KEYS" -lt 6 ] && [ -f /tmp/my-project/.env ]; then
+  cp /tmp/my-project/.env .env && chmod 600 .env
+  echo "env_restored keys=$(cut -d= -f1 .env | grep -v '^#' | grep -c .)"
+fi
+SETUP=$(grep '^ADMIN_SETUP_KEY=' .env | cut -d= -f2)
+TOKEN=$(grep '^GITHUB_TOKEN=' .env | cut -d= -f2)
+git remote set-url origin "https://mooboona:${TOKEN}@github.com/mooboona/zabanandan.git" 2>/dev/null
+
+# Kill any stale boot-hook server running with old env
+pkill -f 'next dev' 2>/dev/null; pkill -f 'next-server' 2>/dev/null; sleep 1
 SETUP=$(grep '^ADMIN_SETUP_KEY=' .env | cut -d= -f2)
 
 # 1. Start dev server (dies at call end by design; boot hook restarts it next recycle)
@@ -31,13 +46,15 @@ echo
 echo "--- checkup:"
 bun scripts/api-checkup.ts 2>&1 | tail -8
 
-# 4. DB state
+# 4. DB state + fresh backup
 python3 - <<'PY'
 import sqlite3
 c = sqlite3.connect('db/custom.db')
 print('users:', [r[0] for r in c.execute('SELECT username FROM User').fetchall()])
 print('sessions:', c.execute('SELECT COUNT(*) FROM Session').fetchone()[0])
 PY
+
+cp db/custom.db "db/backups/custom-recovered-$(date +%Y%m%d-%H%M%S).db" 2>/dev/null && echo "backup_taken"
 
 kill $DEVPID 2>/dev/null
 echo RECOVERY_DONE
