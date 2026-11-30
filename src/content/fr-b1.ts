@@ -1199,6 +1199,7 @@ export const b1LevelExam: LevelExam = {
             "درخواست بازدید با Pourriez-vous یا Je voudrais به‌صورت مؤدبانه نوشته شود",
             "لحن رسمی حفظ شود: بدون Salut/Bises و با فاصله‌ی درست قبل از ؟ و !",
           ],
+          explanationFa: "ایمیل رسمی پنج بخش دارد: Objet، سلام رسمی، معرفی کوتاه، درخواست با Pourriez-vous و پایان‌بندی رسمی.",
         },
       ],
     },

@@ -3115,6 +3115,7 @@ export const a2LevelExam: LevelExam = {
           id: "tr-a2-t-w01",
           skill: "writing",
           promptFa: "یک پیام دعوت کوتاه به دوستتان بنویسید: یک جمله‌ی برنامه‌ی آینده با -(y)acak، یک پرسش دعوت (Var mısın? یا Boş musun?) و یک پایان‌بندی مثل Sevgiler یا Görüşürüz.",
+          explanationFa: "الگوی پاسخ: جمله‌ی برنامه با -(y)acak، پرسش دعوت Var mısın? و پایان‌بندی Sevgiler؛ با نمونه‌ی پاسخ مقایسه کنید.",
           taskFa: "نوشتن پیام دعوت دوستانه با آینده و پرسش",
           sampleAnswer: "Selam Deniz! Cumartesi pikniğe gideceğiz. Saat on birde şehir ormanında buluşacağız. Var mısın? Sevgiler, Sara",
           criteriaFa: ["حداقل یک جمله با آینده‌ی -(y)acak نوشته باشد", "یک پرسش دعوت با Var mısın? یا Boş musun? بپرسد", "پیام با آغاز (Selam/Merhaba) و پایان‌بندی (Sevgiler/Görüşürüz) کامل باشد"],

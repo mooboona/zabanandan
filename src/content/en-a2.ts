@@ -3129,6 +3129,7 @@ export const a2LevelExam: LevelExam = {
           taskFa: "نوشتن دو تجربه با حال کامل",
           sampleAnswer: "I have tried sushi. I have visited Istanbul. I have never been to South America.",
           criteriaFa: ["از have/has + قسمت سوم فعل استفاده کرده باشد", "یک جمله با never داشته باشد", "جمله‌ها درباره‌ی تجربه باشند و زمان مشخصِ گذشته نداشته باشند"],
+          explanationFa: "تجربه‌ها با have + قسمت سوم گفته می‌شوند و جمله‌ی never هیچ زمان مشخصِ گذشته‌ای نمی‌گیرد.",
         },
       ],
     },

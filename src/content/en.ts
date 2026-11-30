@@ -1082,6 +1082,7 @@ const content: LanguageContent = {
             taskFa: "مثلاً در مورد یک کیف و نان.",
             sampleAnswer: "This bag is expensive. The bread is cheap.",
             criteriaFa: ["هر دو جمله فعل is داشته باشند", "واژه‌های expensive و cheap به‌کار رفته باشند", "دو چیز متفاوت توصیف شده باشد"],
+            explanationFa: "پاسخ قوی دو جمله با is می‌سازد: یک چیز با expensive و یک چیز با cheap توصیف می‌شود.",
           },
         },
         {
@@ -3547,6 +3548,7 @@ const content: LanguageContent = {
                 taskFa: "معرفی کوتاه خودتان",
                 sampleAnswer: "My name is Sara. I live in Tehran. I like tea.",
                 criteriaFa: ["اسم خود را گفته باشد", "از I am یا My name is درست استفاده کرده باشد", "یک جمله با like دارد"],
+                explanationFa: "معرفی قوی سه جمله دارد: My name is…، I live in… و I like…",
               },
             ],
           },

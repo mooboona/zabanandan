@@ -2999,6 +2999,7 @@ export const a2LevelExam: LevelExam = {
           taskFa: "تعریف دیروز + برنامه‌ی آخر هفته",
           sampleAnswer: "Hier, j'ai travaillé et j'ai vu mes parents. Il faisait beau, donc nous nous sommes promenés au parc. Ce week-end, je vais visiter un musée avec ma cousine.",
           criteriaFa: ["حداقل یک جمله با passé composé دارد", "یک جمله‌ی توصیفی با imparfait یا برنامه با futur دارد", "جمله‌ها از نظر تطابق و حرف‌تعریف درست‌اند"],
+          explanationFa: "دیروز با passé composé (j'ai travaillé) و برنامه‌ی آخر هفته با futur proche (je vais visiter) نوشته می‌شود.",
         },
       ],
     },
