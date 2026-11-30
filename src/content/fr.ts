@@ -1,11 +1,12 @@
-// French content — A1 path + A2 path (fr-a2.ts) + B1 path (fr-b1.ts) + B2 (fr-b2.ts) + C1 (fr-c1.ts), all merged below.
-// Level C2 is declared honestly as NOT yet available (spec 4).
+// French content — A1 path + A2 path (fr-a2.ts) + B1 path (fr-b1.ts) + B2 (fr-b2.ts) + C1 (fr-c1.ts) + C2 (fr-c2.ts), all merged below.
+// All six levels A1..C2 are now available.
 // No audio assets exist in v1 → written pronunciation guidance only (spec 8).
 import type { LanguageContent } from "@/lib/content/types";
 import { a2Vocab, a2Modules, a2Lessons, a2Dialogues, a2Culture, a2LevelExam } from "./fr-a2";
 import { b1Vocab, b1Modules, b1Lessons, b1Dialogues, b1Culture, b1LevelExam } from "./fr-b1";
 import { b2Vocab, b2Modules, b2Lessons, b2Dialogues, b2Culture, b2LevelExam } from "./fr-b2";
 import { c1Vocab, c1Modules, c1Lessons, c1Dialogues, c1Culture, c1LevelExam } from "./fr-c1";
+import { c2Vocab, c2Modules, c2Lessons, c2Dialogues, c2Culture, c2LevelExam } from "./fr-c2";
 
 const content: LanguageContent = {
   meta: {
@@ -22,7 +23,7 @@ const content: LanguageContent = {
       { id: "B1", label: { fa: "متوسط (B1)", en: "Intermediate (B1)" }, available: true },
       { id: "B2", label: { fa: "متوسط پیشرفته (B2)", en: "Upper-intermediate (B2)" }, available: true },
       { id: "C1", label: { fa: "پیشرفته (C1)", en: "Advanced (C1)" }, available: true },
-      { id: "C2", label: { fa: "تسلط (C2)", en: "Mastery (C2)" }, available: false },
+      { id: "C2", label: { fa: "تسلط (C2)", en: "Mastery (C2)" }, available: true },
     ],
     tutor: {
       name: "Camille",
@@ -44,6 +45,9 @@ const content: LanguageContent = {
 
     // ---- C1 vocabulary (fr-c1.ts) ----
     ...c1Vocab,
+
+    // ---- C2 vocabulary (fr-c2.ts) ----
+    ...c2Vocab,
 
     // ---- A1 vocabulary ----
     { id: "fr-a1-w001", term: "bonjour", meaningFa: "سلام (در طول روز)", pronunciation: "[bɔ̃ʒuʁ] بونژور", pos: "interj", level: "A1", topic: "greetings", example: { text: "Bonjour, madame !", fa: "سلام خانم!" } },
@@ -331,6 +335,9 @@ const content: LanguageContent = {
 
     // ---- C1 modules (fr-c1.ts) ----
     ...c1Modules,
+
+    // ---- C2 modules (fr-c2.ts) ----
+    ...c2Modules,
   ],
 
   lessons: [
@@ -3270,6 +3277,9 @@ const content: LanguageContent = {
 
     // ---- C1 lessons (fr-c1.ts) ----
     ...c1Lessons,
+
+    // ---- C2 lessons (fr-c2.ts) ----
+    ...c2Lessons,
   ],
 
   dialogues: [
@@ -3326,6 +3336,9 @@ const content: LanguageContent = {
 
     // ---- C1 structured dialogues (fr-c1.ts) ----
     ...c1Dialogues,
+
+    // ---- C2 structured dialogues (fr-c2.ts) ----
+    ...c2Dialogues,
   ],
 
   dialogExercises: [],
@@ -3364,11 +3377,14 @@ const content: LanguageContent = {
 
     // ---- C1 culture notes (fr-c1.ts) ----
     ...c1Culture,
+
+    // ---- C2 culture notes (fr-c2.ts) ----
+    ...c2Culture,
   ],
 
   tests: {
     placement: {
-      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای A1 تا C1 فرانسه فعال‌اند؛ اگر پاسخ‌ها آسان بود، می‌توانید درس‌ها را سریع‌تر و با تست تسلط رد کنید.",
+      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای A1 تا C2 فرانسه فعال‌اند؛ اگر پاسخ‌ها آسان بود، می‌توانید درس‌ها را سریع‌تر و با تست تسلط رد کنید.",
       items: [
         {
           kind: "multiple_choice",
@@ -3574,6 +3590,9 @@ const content: LanguageContent = {
 
       // ---- C1 level exam (fr-c1.ts / en-c1.ts) ----
       c1LevelExam,
+
+      // ---- C2 level exam (fr-c2.ts / en-c2.ts) ----
+      c2LevelExam,
     ],
   },
 };
