@@ -8,6 +8,7 @@ import { a2Vocab, a2Modules, a2Lessons, a2Dialogues, a2Culture, a2LevelExam } fr
 import { b1Vocab, b1Modules, b1Lessons, b1Dialogues, b1Culture, b1LevelExam } from "./zh-b1";
 import { b2Vocab, b2Modules, b2Lessons, b2Dialogues, b2Culture, b2LevelExam } from "./zh-b2";
 import { c1Vocab, c1Modules, c1Lessons, c1Dialogues, c1Culture, c1LevelExam } from "./zh-c1";
+import { c2Vocab, c2Modules, c2Lessons, c2Dialogues, c2Culture, c2LevelExam } from "./zh-c2";
 
 const content: LanguageContent = {
   meta: {
@@ -24,6 +25,7 @@ const content: LanguageContent = {
       { id: "HSK3", label: { fa: "متوسط (HSK 3)", en: "Intermediate (HSK 3)" }, available: true },
       { id: "HSK4", label: { fa: "متوسط پیشرفته (HSK 4)", en: "Upper-intermediate (HSK 4)" }, available: true },
       { id: "C1", label: { fa: "پیشرفته (مهارت‌محور؛ بالاتر از HSK 4)", en: "Advanced (skills-based; beyond HSK 4)" }, available: true },
+      { id: "C2", label: { fa: "تسلط (در حوصله‌ی HSK 7-9)", en: "Mastery (HSK 7-9 band)" }, available: true },
     ],
     tutor: {
       name: "Lin Mei (林梅)",
@@ -45,6 +47,9 @@ const content: LanguageContent = {
 
     // ---- C1 vocab (zh-c1.ts) ----
     ...c1Vocab,
+
+    // ---- C2 vocab (zh-c2.ts) ----
+    ...c2Vocab,
 
     // greetings & politeness
     { id: "zh-a1-w001", term: "你好", meaningFa: "سلام", pronunciation: "nǐ hǎo", pos: "interj", level: "HSK1", topic: "greetings", example: { text: "你好，李明！", fa: "سلام، لی مینگ!" } },
@@ -374,6 +379,9 @@ const content: LanguageContent = {
 
     // ---- C1 modules (zh-c1.ts) ----
     ...c1Modules,
+
+    // ---- C2 modules (zh-c2.ts) ----
+    ...c2Modules,
   ],
 
   lessons: [
@@ -3688,6 +3696,9 @@ const content: LanguageContent = {
 
     // ---- C1 lessons (zh-c1.ts) ----
     ...c1Lessons,
+
+    // ---- C2 lessons (zh-c2.ts) ----
+    ...c2Lessons,
   ],
 
   dialogues: [
@@ -3748,6 +3759,9 @@ const content: LanguageContent = {
 
     // ---- C1 dialogues (zh-c1.ts) ----
     ...c1Dialogues,
+
+    // ---- C2 dialogues (zh-c2.ts) ----
+    ...c2Dialogues,
   ],
 
   dialogExercises: [],
@@ -3786,11 +3800,14 @@ const content: LanguageContent = {
 
     // ---- C1 culture (zh-c1.ts) ----
     ...c1Culture,
+
+    // ---- C2 culture (zh-c2.ts) ----
+    ...c2Culture,
   ],
 
   tests: {
     placement: {
-      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای HSK 1 تا HSK 4 و سطحِ پیشرفته‌ی C1 چینی فعال‌اند؛ برنامه‌ی درسی زبان‌دان برای چینی بر چارچوب رسمی HSK استوار است و واژگانِ این مسیرها در دامنه‌ی فهرست‌های رسمی HSK انتخاب شده است — ادعای پوششِ کاملِ هیچ سطحی نمی‌کنیم.",
+      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای HSK 1 تا HSK 4، سطحِ پیشرفته‌ی C1 و سطحِ تسلطِ C2 چینی فعال‌اند؛ برنامه‌ی درسی زبان‌دان برای چینی بر چارچوب رسمی HSK استوار است و مسیر C2 در حوصله‌ی باند HSK 7-9 است — ادعای پوششِ کاملِ هیچ سطحی نمی‌کنیم.",
       items: [
         {
           kind: "multiple_choice",
@@ -3996,6 +4013,9 @@ const content: LanguageContent = {
 
       // ---- C1 level exam (zh-c1.ts) ----
       c1LevelExam,
+
+      // ---- C2 level exam (zh-c2.ts) ----
+      c2LevelExam,
     ],
   },
 };

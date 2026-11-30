@@ -8,6 +8,7 @@ import { a2Vocab, a2Modules, a2Lessons, a2Dialogues, a2Culture, a2LevelExam } fr
 import { b1Vocab, b1Modules, b1Lessons, b1Dialogues, b1Culture, b1LevelExam } from "./ru-b1";
 import { b2Vocab, b2Modules, b2Lessons, b2Dialogues, b2Culture, b2LevelExam } from "./ru-b2";
 import { c1Vocab, c1Modules, c1Lessons, c1Dialogues, c1Culture, c1LevelExam } from "./ru-c1";
+import { c2Vocab, c2Modules, c2Lessons, c2Dialogues, c2Culture, c2LevelExam } from "./ru-c2";
 
 const content: LanguageContent = {
   meta: {
@@ -24,6 +25,7 @@ const content: LanguageContent = {
       { id: "B1", label: { fa: "متوسط (B1)", en: "Intermediate (B1)" }, available: true },
       { id: "B2", label: { fa: "متوسط پیشرفته (B2)", en: "Upper-intermediate (B2)" }, available: true },
       { id: "C1", label: { fa: "پیشرفته", en: "Advanced" }, available: true },
+      { id: "C2", label: { fa: "تسلط (در حد ТРКИ-4)", en: "Mastery (≈ТРКИ-4)" }, available: true },
     ],
     tutor: {
       name: "Nikolai (Николай)",
@@ -45,6 +47,9 @@ const content: LanguageContent = {
 
     // ---- C1 vocab (ru-c1.ts) ----
     ...c1Vocab,
+
+    // ---- C2 vocab (ru-c2.ts) ----
+    ...c2Vocab,
 
     // greetings & politeness
     { id: "ru-a1-w001", term: "приве́т", meaningFa: "سلام (خودمانی)", pronunciation: "[prʲɪˈvʲet] پریویِت", pos: "interj", level: "A1", topic: "greetings", example: { text: "Привет, Анна!", fa: "سلام آننا!" } },
@@ -389,6 +394,9 @@ const content: LanguageContent = {
 
     // ---- C1 modules (ru-c1.ts) ----
     ...c1Modules,
+
+    // ---- C2 modules (ru-c2.ts) ----
+    ...c2Modules,
   ],
 
   lessons: [
@@ -3392,6 +3400,9 @@ const content: LanguageContent = {
 
     // ---- C1 lessons (ru-c1.ts) ----
     ...c1Lessons,
+
+    // ---- C2 lessons (ru-c2.ts) ----
+    ...c2Lessons,
   ],
 
   dialogues: [
@@ -3449,6 +3460,9 @@ const content: LanguageContent = {
 
     // ---- C1 dialogues (ru-c1.ts) ----
     ...c1Dialogues,
+
+    // ---- C2 dialogues (ru-c2.ts) ----
+    ...c2Dialogues,
   ],
 
   dialogExercises: [],
@@ -3487,11 +3501,14 @@ const content: LanguageContent = {
 
     // ---- C1 culture (ru-c1.ts) ----
     ...c1Culture,
+
+    // ---- C2 culture (ru-c2.ts) ----
+    ...c2Culture,
   ],
 
   tests: {
     placement: {
-      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای A1 تا C1 روسی فعال‌اند؛ اگر همه را درست جواب دادید و روسی برایتان آسان بود، می‌توانید درس‌ها را سریع‌تر و با تست تسلط رد کنید.",
+      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای A1 تا C2 روسی فعال‌اند (C2 در حد ТРКИ-4)؛ اگر همه را درست جواب دادید و روسی برایتان آسان بود، می‌توانید درس‌ها را سریع‌تر و با تست تسلط رد کنید.",
       items: [
         {
           kind: "multiple_choice",
@@ -3695,6 +3712,9 @@ const content: LanguageContent = {
 
       // ---- C1 level exam (ru-c1.ts) ----
       c1LevelExam,
+
+      // ---- C2 level exam (ru-c2.ts) ----
+      c2LevelExam,
     ],
   },
 };
