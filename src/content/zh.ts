@@ -1,4 +1,4 @@
-// Chinese (Mandarin) content — HSK 1 path (verified beginner content) + HSK 2 path (zh-a2.ts, merged below).
+// Chinese (Mandarin) content — HSK1..HSK4 paths (zh-a2/zh-b1/zh-b2.ts) + C1 path (zh-c1.ts), all merged below.
 // Level HSK 4 is declared honestly as NOT yet available (spec 4).
 // The curriculum follows the official HSK framework; level-1 vocabulary is drawn
 // from the HSK 2.0 Level-1 word list (150 words) — nothing beyond it is claimed.
@@ -7,6 +7,7 @@ import type { LanguageContent } from "@/lib/content/types";
 import { a2Vocab, a2Modules, a2Lessons, a2Dialogues, a2Culture, a2LevelExam } from "./zh-a2";
 import { b1Vocab, b1Modules, b1Lessons, b1Dialogues, b1Culture, b1LevelExam } from "./zh-b1";
 import { b2Vocab, b2Modules, b2Lessons, b2Dialogues, b2Culture, b2LevelExam } from "./zh-b2";
+import { c1Vocab, c1Modules, c1Lessons, c1Dialogues, c1Culture, c1LevelExam } from "./zh-c1";
 
 const content: LanguageContent = {
   meta: {
@@ -22,6 +23,7 @@ const content: LanguageContent = {
       { id: "HSK2", label: { fa: "پایه‌ی بالاتر (HSK 2)", en: "Elementary (HSK 2)" }, available: true },
       { id: "HSK3", label: { fa: "متوسط (HSK 3)", en: "Intermediate (HSK 3)" }, available: true },
       { id: "HSK4", label: { fa: "متوسط پیشرفته (HSK 4)", en: "Upper-intermediate (HSK 4)" }, available: true },
+      { id: "C1", label: { fa: "پیشرفته (مهارت‌محور؛ بالاتر از HSK 4)", en: "Advanced (skills-based; beyond HSK 4)" }, available: true },
     ],
     tutor: {
       name: "Lin Mei (林梅)",
@@ -40,6 +42,9 @@ const content: LanguageContent = {
 
     // ---- B2 Vocab (zh-b2.ts) ----
     ...b2Vocab,
+
+    // ---- C1 vocab (zh-c1.ts) ----
+    ...c1Vocab,
 
     // greetings & politeness
     { id: "zh-a1-w001", term: "你好", meaningFa: "سلام", pronunciation: "nǐ hǎo", pos: "interj", level: "HSK1", topic: "greetings", example: { text: "你好，李明！", fa: "سلام، لی مینگ!" } },
@@ -366,6 +371,9 @@ const content: LanguageContent = {
 
     // ---- B2 Modules (zh-b2.ts) ----
     ...b2Modules,
+
+    // ---- C1 modules (zh-c1.ts) ----
+    ...c1Modules,
   ],
 
   lessons: [
@@ -3677,6 +3685,9 @@ const content: LanguageContent = {
 
     // ---- B2 Lessons (zh-b2.ts) ----
     ...b2Lessons,
+
+    // ---- C1 lessons (zh-c1.ts) ----
+    ...c1Lessons,
   ],
 
   dialogues: [
@@ -3734,6 +3745,9 @@ const content: LanguageContent = {
 
     // ---- B2 Dialogues (zh-b2.ts) ----
     ...b2Dialogues,
+
+    // ---- C1 dialogues (zh-c1.ts) ----
+    ...c1Dialogues,
   ],
 
   dialogExercises: [],
@@ -3769,11 +3783,14 @@ const content: LanguageContent = {
 
     // ---- B2 Culture (zh-b2.ts) ----
     ...b2Culture,
+
+    // ---- C1 culture (zh-c1.ts) ----
+    ...c1Culture,
   ],
 
   tests: {
     placement: {
-      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای HSK 1، HSK 2، HSK 3 و HSK 4 چینی فعال‌اند؛ برنامه‌ی درسی زبان‌دان برای چینی بر چارچوب رسمی HSK استوار است و واژگانِ این مسیرها در دامنه‌ی فهرست‌های رسمی HSK انتخاب شده است — ادعای پوششِ کاملِ هیچ سطحی نمی‌کنیم.",
+      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای HSK 1 تا HSK 4 و سطحِ پیشرفته‌ی C1 چینی فعال‌اند؛ برنامه‌ی درسی زبان‌دان برای چینی بر چارچوب رسمی HSK استوار است و واژگانِ این مسیرها در دامنه‌ی فهرست‌های رسمی HSK انتخاب شده است — ادعای پوششِ کاملِ هیچ سطحی نمی‌کنیم.",
       items: [
         {
           kind: "multiple_choice",
@@ -3976,6 +3993,9 @@ const content: LanguageContent = {
 
       // ---- B2 level exam ----
       b2LevelExam,
+
+      // ---- C1 level exam (zh-c1.ts) ----
+      c1LevelExam,
     ],
   },
 };

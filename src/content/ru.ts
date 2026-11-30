@@ -1,4 +1,4 @@
-// Russian content — A1 path (verified beginner content) + A2 path (ru-a2.ts, merged below).
+// Russian content — A1 + A2 (ru-a2.ts) + B1 (ru-b1.ts) + B2 (ru-b2.ts) + C1 (ru-c1.ts), all merged below.
 // Levels B1–B2 are declared honestly as NOT yet available (spec 4).
 // No audio assets exist in v1 → written pronunciation guidance only (spec 8).
 // Grammar is deliberately conservative: no present-tense «быть», no articles —
@@ -7,6 +7,7 @@ import type { LanguageContent } from "@/lib/content/types";
 import { a2Vocab, a2Modules, a2Lessons, a2Dialogues, a2Culture, a2LevelExam } from "./ru-a2";
 import { b1Vocab, b1Modules, b1Lessons, b1Dialogues, b1Culture, b1LevelExam } from "./ru-b1";
 import { b2Vocab, b2Modules, b2Lessons, b2Dialogues, b2Culture, b2LevelExam } from "./ru-b2";
+import { c1Vocab, c1Modules, c1Lessons, c1Dialogues, c1Culture, c1LevelExam } from "./ru-c1";
 
 const content: LanguageContent = {
   meta: {
@@ -22,6 +23,7 @@ const content: LanguageContent = {
       { id: "A2", label: { fa: "پیش‌متوسط (A2)", en: "Elementary (A2)" }, available: true },
       { id: "B1", label: { fa: "متوسط (B1)", en: "Intermediate (B1)" }, available: true },
       { id: "B2", label: { fa: "متوسط پیشرفته (B2)", en: "Upper-intermediate (B2)" }, available: true },
+      { id: "C1", label: { fa: "پیشرفته", en: "Advanced" }, available: true },
     ],
     tutor: {
       name: "Nikolai (Николай)",
@@ -40,6 +42,9 @@ const content: LanguageContent = {
 
     // ---- B2 Vocab (ru-b2.ts) ----
     ...b2Vocab,
+
+    // ---- C1 vocab (ru-c1.ts) ----
+    ...c1Vocab,
 
     // greetings & politeness
     { id: "ru-a1-w001", term: "приве́т", meaningFa: "سلام (خودمانی)", pronunciation: "[prʲɪˈvʲet] پریویِت", pos: "interj", level: "A1", topic: "greetings", example: { text: "Привет, Анна!", fa: "سلام آننا!" } },
@@ -381,6 +386,9 @@ const content: LanguageContent = {
 
     // ---- B2 Modules (ru-b2.ts) ----
     ...b2Modules,
+
+    // ---- C1 modules (ru-c1.ts) ----
+    ...c1Modules,
   ],
 
   lessons: [
@@ -3381,6 +3389,9 @@ const content: LanguageContent = {
 
     // ---- B2 Lessons (ru-b2.ts) ----
     ...b2Lessons,
+
+    // ---- C1 lessons (ru-c1.ts) ----
+    ...c1Lessons,
   ],
 
   dialogues: [
@@ -3435,6 +3446,9 @@ const content: LanguageContent = {
 
     // ---- B2 Dialogues (ru-b2.ts) ----
     ...b2Dialogues,
+
+    // ---- C1 dialogues (ru-c1.ts) ----
+    ...c1Dialogues,
   ],
 
   dialogExercises: [],
@@ -3470,11 +3484,14 @@ const content: LanguageContent = {
 
     // ---- B2 Culture (ru-b2.ts) ----
     ...b2Culture,
+
+    // ---- C1 culture (ru-c1.ts) ----
+    ...c1Culture,
   ],
 
   tests: {
     placement: {
-      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای A1، A2، B1 و B2 روسی فعال‌اند؛ اگر همه را درست جواب دادید و روسی برایتان آسان بود، می‌توانید درس‌ها را سریع‌تر و با تست تسلط رد کنید.",
+      noteFa: "این آزمون کوتاه، شما را به نزدیک‌ترین سطح موجود راهنمایی می‌کند. مسیرهای A1 تا C1 روسی فعال‌اند؛ اگر همه را درست جواب دادید و روسی برایتان آسان بود، می‌توانید درس‌ها را سریع‌تر و با تست تسلط رد کنید.",
       items: [
         {
           kind: "multiple_choice",
@@ -3675,6 +3692,9 @@ const content: LanguageContent = {
 
       // ---- B2 level exam ----
       b2LevelExam,
+
+      // ---- C1 level exam (ru-c1.ts) ----
+      c1LevelExam,
     ],
   },
 };
