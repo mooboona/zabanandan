@@ -54,6 +54,7 @@ print('users:', [r[0] for r in c.execute('SELECT username FROM User').fetchall()
 print('sessions:', c.execute('SELECT COUNT(*) FROM Session').fetchone()[0])
 PY
 
+mkdir -p db/backups
 cp db/custom.db "db/backups/custom-recovered-$(date +%Y%m%d-%H%M%S).db" 2>/dev/null && echo "backup_taken"
 
 kill $DEVPID 2>/dev/null

@@ -163,9 +163,11 @@ Honest note on TTS quality: audio is real speech in all 8 languages and plays co
 
 ## Last Periodic Report
 
-2026-12-08 10:21 UTC — codes re-delivered via Telegram (OK) after reset #9 (see report 25); full periodic report last sent 2026-11-30 20:52 UTC (content unchanged: platform complete, all green). NOTE: backup cron did NOT fire between Dec 1 and Dec 8 (scheduler gap — jobs configured ~3/day but no runs for a week); no harm: platform state is in git, owner accounts restored on next fire.
+2026-12-08 12:44 UTC — sent via Telegram (OK, 2 messages: codes + report). Content: reset #10 recovered same day as #9 (recycles now same-day); platform complete & live, no development pending; tests 47/47; codes re-delivered; owner action = save new codes only; next = owner roadmap decision.
 
 ## Last Report
+
+2026-12-08 (26) — SANDBOX RESET #10 ~2h after #9 recovery (periodic-report cron 20:42+08 found users=0 again, .env stripped again, mode flips + dev/backups dir gone). RECOVERED via one-call script (env_restored keys=6, bootstraps, checkup **47/47 PASS**); script hardened further: `mkdir -p db/backups` before backup cp (reset #10 had wiped db/backups so the in-script backup silently failed — caught and re-taken manually, verified users+integrity). NEW codes Telegram-delivered: mobi HGFV-43DY-C9TM, sara_test 2Z7X-7XNK-WVQP. Git HEAD 9ef9f2a intact; no code drift. No owner action beyond re-saving codes.
 
 2026-12-08 (25) — SANDBOX RESET #9 discovered by backup cron (2026-12-08 18:18+08, first fire in 7 days): PARTIAL wipe this time — .env KEYS SURVIVED (6/6), but db/custom.db recreated empty (users=0), db/backups wiped, mode flips on 9 files, 2 stray tmp scripts (scripts/tmp-a2-e2e.ts, tmp-validate-wave.ts) reappeared untracked. RECOVERED via one-call script: chmod 644 ×9, tmp scripts removed, server started, mobi+sara_test re-bootstrapped → checkup **47/47 PASS** (remaining users=2), backup custom-recovered-20261208-102015.db taken; empty-db backup deleted. NEW codes Telegram-delivered: mobi RDC4-G8HD-9UZS, sara_test RT7S-EN79-V9T5. Git intact throughout (HEAD f57abbd = report 24, remote in sync; no code drift during the idle week). No owner action beyond re-saving codes.
 
