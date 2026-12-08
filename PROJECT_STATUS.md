@@ -163,9 +163,11 @@ Honest note on TTS quality: audio is real speech in all 8 languages and plays co
 
 ## Last Periodic Report
 
-2026-11-30 22:20 UTC — codes re-delivered via Telegram (OK) after reset #8 (see report 24); full periodic report last sent 20:52 UTC (content unchanged: platform complete, all green).
+2026-12-08 10:21 UTC — codes re-delivered via Telegram (OK) after reset #9 (see report 25); full periodic report last sent 2026-11-30 20:52 UTC (content unchanged: platform complete, all green). NOTE: backup cron did NOT fire between Dec 1 and Dec 8 (scheduler gap — jobs configured ~3/day but no runs for a week); no harm: platform state is in git, owner accounts restored on next fire.
 
 ## Last Report
+
+2026-12-08 (25) — SANDBOX RESET #9 discovered by backup cron (2026-12-08 18:18+08, first fire in 7 days): PARTIAL wipe this time — .env KEYS SURVIVED (6/6), but db/custom.db recreated empty (users=0), db/backups wiped, mode flips on 9 files, 2 stray tmp scripts (scripts/tmp-a2-e2e.ts, tmp-validate-wave.ts) reappeared untracked. RECOVERED via one-call script: chmod 644 ×9, tmp scripts removed, server started, mobi+sara_test re-bootstrapped → checkup **47/47 PASS** (remaining users=2), backup custom-recovered-20261208-102015.db taken; empty-db backup deleted. NEW codes Telegram-delivered: mobi RDC4-G8HD-9UZS, sara_test RT7S-EN79-V9T5. Git intact throughout (HEAD f57abbd = report 24, remote in sync; no code drift during the idle week). No owner action beyond re-saving codes.
 
 2026-12-01 (24) — SANDBOX RESET #8 discovered by backup cron (22:18+08) ~90 min after reset #7 recovery: same signature (.env stripped to DATABASE_URL, db/ + db/backups wiped incl. both backups, DB recreated empty, boot-hook server up). RECOVERED with the now-hardened generic script `scripts/recover-reset7.sh` (auto-restores .env from /tmp snapshot when <6 keys, re-auths remote, pkills stale boot-hook server, starts server, bootstraps mobi+sara_test, runs 47-point checkup, takes backup — ALL in one call): checkup **47/47 PASS**, users restored, backup custom-recovered-20261130-221959.db taken; empty-db backup deleted. NEW codes Telegram-delivered: mobi ZVE8-8QKP-P7FE, sara_test F4X4-RQ74-JP8H. Resets now recurring multiple times/day → recovery is fully scripted (one command); consider raising sandbox persistence with platform owner. No code changes; no owner action beyond re-saving codes.
 
