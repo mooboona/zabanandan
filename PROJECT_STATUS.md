@@ -167,7 +167,7 @@ Honest note on TTS quality: audio is real speech in all 8 languages and plays co
 
 ## Last Report
 
-2026-12-11 (31) — SANDBOX RESET #15 (backup cron 00:19+08, 2026-12-11, ~18h after #14): full wipe signature (.env → 1 key, users=0). One-call recovery: env_restored keys=6, mobi+sara_test bootstrapped, checkup **47/47 PASS**, backup taken; empty-db backup deleted; mode flips fixed; tree clean; git cc3987f = origin intact. NEW codes Telegram-delivered: mobi BG3T-ZM6X-YC85, sara_test 442K-CRWN-66ZD. Routine; no owner action beyond codes.
+2026-12-11 (31) — SANDBOX RESET #15 (backup cron 00:19+08, 2026-12-11, ~18h after #14): full wipe signature (.env → 1 key, users=0). One-call recovery: env_restored keys=6, mobi+sara_test bootstrapped, checkup **47/47 PASS**, backup taken; empty-db backup deleted; mode flips fixed; tree clean; git cc3987f = origin intact. NEW codes Telegram-delivered: mobi BG3T-ZM6X-YC85, sara_test 442K-CRWN-66ZD (first send attempt: transient network error → single retry OK). Routine; no owner action beyond codes.
 
 2026-12-10 (30) — SANDBOX RESET #14 ~1.5h after #13 (backup cron 06:19+08, 2026-12-10): full wipe signature (.env → 1 key, users=0). One-call recovery: env_restored keys=6, mobi+sara_test bootstrapped, checkup **47/47 PASS**, backup taken; empty-db backup deleted; mode flips fixed; tree clean; git 567df18 = origin intact. NEW codes Telegram-delivered: mobi 9B44-8HFK-XDFF, sara_test BGPU-PKFP-PRS9. Routine; no owner action beyond codes.
 
