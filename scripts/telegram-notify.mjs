@@ -8,6 +8,12 @@
 //   echo "message text" | node scripts/telegram-notify.mjs   (reads stdin if no arg)
 
 import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { setDefaultResultOrder } from 'node:dns';
+
+// Sandbox DNS sometimes returns a broken IPv6 address first, making node fetch
+// fail with `fetch failed`. Prefer IPv4 always (fix identified 2026-12-13, report 38).
+try { setDefaultResultOrder('ipv4first'); } catch { /* older node: ignore */ }
 
 function loadEnv(path = '.env') {
   const env = {};
@@ -44,21 +50,58 @@ if (!text) {
 const MAX = 4000; // Telegram limit is 4096; keep margin
 if (text.length > MAX) text = text.slice(0, MAX - 20) + '\n...';
 
-try {
+async function sendViaFetch(text) {
   const res = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ chat_id: CHAT_ID, text }),
   });
   const body = await res.json().catch(() => ({}));
-  if (res.ok && body.ok === true) {
-    console.log('TELEGRAM_SEND: OK');
-  } else {
-    // Print only status + ok flag + generic description; never print the token.
-    console.error(`TELEGRAM_SEND: FAIL http=${res.status} ok=${body.ok} desc=${body.description || 'n/a'}`);
-    process.exit(1);
+  return { ok: res.ok && body.ok === true, http: res.status, desc: body.description };
+}
+
+// Reliable fallback: node fetch intermittently ETIMEDOUTs in the sandbox while
+// curl (IPv4) consistently works (verified 2026-12-13, report 38).
+function sendViaCurl(text) {
+  const url = `https://api.telegram.org/bot${TOKEN}/sendMessage`;
+  const r = spawnSync('curl', ['-4', '-sS', '--max-time', '20', '-o', '-',
+    '-H', 'Content-Type: application/json', '--data-binary', '@-', url], {
+    input: JSON.stringify({ chat_id: CHAT_ID, text }),
+    encoding: 'utf8',
+  });
+  if (r.error || r.status !== 0) {
+    return { ok: false, http: null, desc: 'curl-error: ' + (r.error ? r.error.message : r.stderr?.trim()) };
   }
-} catch (e) {
-  console.error('TELEGRAM_SEND: FAIL network-error:', String(e && e.message ? e.message : e));
+  let body = {};
+  try { body = JSON.parse(r.stdout || '{}'); } catch { body = {}; }
+  return { ok: body.ok === true, http: null, desc: body.description };
+}
+
+// Simpler, correct flow: try fetch twice (3s pause between), then curl twice.
+async function run(text) {
+  let last = null;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      last = await sendViaFetch(text);
+    } catch (e) {
+      last = { ok: false, http: null, desc: 'network-error: ' + String(e && e.message ? e.message : e) };
+    }
+    if (last.ok) return last;
+    if (attempt < 2) await new Promise(r => setTimeout(r, 3000));
+  }
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    last = sendViaCurl(text);
+    if (last.ok) return last;
+    if (attempt < 2) await new Promise(r => setTimeout(r, 3000));
+  }
+  return last;
+}
+
+const out = await run(text);
+if (out.ok) {
+  console.log('TELEGRAM_SEND: OK');
+} else {
+  // Print only status + ok flag + generic description; never print the token.
+  console.error(`TELEGRAM_SEND: FAIL http=${out.http} desc=${out.desc || 'n/a'}`);
   process.exit(1);
 }
