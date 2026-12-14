@@ -163,9 +163,11 @@ Honest note on TTS quality: audio is real speech in all 8 languages and plays co
 
 ## Last Periodic Report
 
-2026-12-13 20:43 UTC — sent via Telegram (OK, 2 messages: codes + report). Content: no development (platform complete); resets #24/#25 recovered via one-call script (47/47 each); codes re-delivered; owner action = save latest codes only; next = owner roadmap decision.
+2026-12-14 20:43 UTC — sent via Telegram (OK, 2 messages: codes + report). Content: no development (platform complete); resets #27/#28 recovered via one-call script (47/47 each); codes re-delivered; owner action = save latest codes only; next = owner roadmap decision.
 
 ## Last Report
+
+2026-12-15 (44) — SANDBOX RESET #28 (periodic-report cron 04:43+08, 2026-12-15, ~4.4h after #27): full wipe signature (.env → 1 key, users=0, backups wiped, server down). One-call recovery: env_restored keys=6, bootstraps, checkup **47/47 PASS**, backup taken; mode flips fixed; tree clean; git 83e195b = origin intact. NEW codes Telegram-delivered with the periodic report: mobi TGWE-PJUZ-UX7Q, sara_test YWB7-NDK7-WY7U. dev.log clean (only expected recovery SIGTERM). Routine.
 
 2026-12-15 (43) — SANDBOX RESET #27 (backup cron 00:19+08, 2026-12-15, ~18h after #26): full wipe signature (.env → 1 key, users=0, backups wiped, server down). One-call recovery: env_restored keys=6, bootstraps, checkup **47/47 PASS**, backup taken; empty-db backup deleted; mode flips fixed; tree clean; git 0d1d35c = origin intact. NEW codes Telegram-delivered: mobi 6U8F-Z2CE-HBUN, sara_test RNV5-UEE4-NP2V. Routine.
 
