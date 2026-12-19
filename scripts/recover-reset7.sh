@@ -47,8 +47,8 @@ echo
 echo "--- bootstrap sara_test:"
 curl -s -X POST http://localhost:3000/api/auth/bootstrap \
   -H 'Content-Type: application/json' \
-  -d "{\"setupKey\":\"$SETUP\",\"username\":\"sara_test\"}" > /tmp/boot-sara.json
-cat /tmp/boot-sara.json
+  -d "{\"setupKey\":\"$SETUP\",\"username\":\"sara_test\"}" > /tmp/boot-sara_test.json
+cat /tmp/boot-sara_test.json
 echo
 
 # 3. Full 47-point checkup
