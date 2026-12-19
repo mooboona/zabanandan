@@ -163,9 +163,11 @@ Honest note on TTS quality: audio is real speech in all 8 languages and plays co
 
 ## Last Periodic Report
 
-2026-12-18 20:45 UTC — sent via Telegram (OK, 2 messages: codes + report). Content: no development (platform complete); resets #38/#39/#40 recovered via one-call script (47/47 each); codes re-delivered; owner action = save latest codes only; next = owner roadmap decision.
+2026-12-19 20:44 UTC — sent via Telegram (OK, 2 messages: codes + report). Content: no platform development (complete); resets #41/#42/#43 recovered via hardened one-call script (47/47 each; script now also auto-handles the db-file-deleted variant and never loses codes); codes re-delivered; owner action = save latest codes only; next = owner roadmap decision.
 
 ## Last Report
+
+2026-12-20 (59) — PERIODIC REPORT + SANDBOX RESET #43 (report cron 04:43+08, 2026-12-20, ~4.3h after #42, standard rhythm): common variant (db empty with tables, .env → 1 key, backups wiped, server down, 9 mode flips); git 05e0c59 = origin intact. Hardened script run: env_restored keys=6, schema-ensure correctly skipped, bootstraps OK, checkup **47/47 PASS**, backup taken, loss-proof re-echo worked perfectly (CODE mobi=FY5Z-5DM9-5A5D, CODE sara_test=RZ3C-XTRR-TW7U captured from re-echo, no truncation risk). dev.log tail = recovery traffic only (expected SIGTERM at script end). Empty pre-recovery backup n/a (report cron takes none). NEW codes Telegram-delivered. Routine.
 
 2026-12-20 (58) — SANDBOX RESET #42 (backup cron 00:19+08, 2026-12-20, ~18h after #41, standard rhythm): common variant — db file present WITH tables but empty (users=0), .env → 1 key, backups wiped, 9 mode flips; git 7f18919 = origin intact. Initial task command hit a 120s FS stall right after snapshot restore (transient; all commands normal afterwards). Hardened script's FIRST LIVE RUN: env_restored keys=6; schema-ensure correctly skipped (User table present); bootstraps OK; checkup **47/47 PASS**; backup taken; both codes captured. **Follow-up fix (fix #3 quality loop):** re-echo bug — script saved `/tmp/boot-sara.json` but re-echo read `/tmp/boot-sara_test.json` → sara_test line showed MISSING (code itself was never lost, visible in bootstrap JSON); save path renamed to `/tmp/boot-sara_test.json`, bash -n OK. Empty pre-recovery backup (custom-20261219-162152.db) deleted. NEW codes Telegram-delivered: mobi F9SC-2MMG-8373, sara_test BNFA-KAPJ-C3V7. Routine.
 
