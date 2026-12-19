@@ -72,3 +72,9 @@ out/
 
 # DB backups (never in git)
 db/backups/
+
+# Sandbox machine-state files (churn: pid/log — never in git)
+.zscripts/dev.pid
+dev.pid
+server.log
+.zscripts/server.log
