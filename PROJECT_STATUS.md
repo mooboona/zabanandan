@@ -163,9 +163,11 @@ Honest note on TTS quality: audio is real speech in all 8 languages and plays co
 
 ## Last Periodic Report
 
-2026-12-20 20:44 UTC — sent via Telegram (OK, 2 messages: codes + report). Content: no platform development (complete); resets #44/#45/#46 recovered via hardened one-call script (47/47 each); #44 hygiene fix (machine-state untracking) verified effective across #45/#46 (no junk commits); codes re-delivered; owner action = save latest codes only; next = owner roadmap decision.
+2026-12-21 20:44 UTC — sent via Telegram (OK, 2 messages: codes + report). Content: no platform development (complete); resets #47/#48/#49 recovered via hardened one-call script (47/47 each); hygiene fix stable 5 consecutive rounds; codes re-delivered; owner action = save latest codes only; next = owner roadmap decision.
 
 ## Last Report
+
+2026-12-22 (65) — PERIODIC REPORT + SANDBOX RESET #49 (report cron 04:43+08, 2026-12-22, ~4.3h after #48, standard rhythm): common variant (db empty with tables, .env → 1 key, backups wiped, 9 mode flips, server down); git 335dd3f = origin intact, AHEAD=0 (hygiene fix stable, 5th consecutive clean round). Hardened script run: env_restored keys=6, schema-ensure skipped, bootstraps OK, checkup **47/47 PASS**, backup taken (custom-recovered-20261221-204403.db), loss-proof re-echo OK (mobi BF87-DQ5T-R33B, sara_test 6T3R-U97U-8ZSE). NEW codes Telegram-delivered. Routine.
 
 2026-12-22 (64) — SANDBOX RESET #48 (backup cron 00:19+08, 2026-12-22, ~18h after #47, standard rhythm): common variant (db empty with tables, .env → 1 key, backups wiped, 9 mode flips); git ce5d49a = origin intact, AHEAD=0 (hygiene fix holding, 4th consecutive clean round). Hardened script run: env_restored keys=6, schema-ensure skipped, bootstraps OK, checkup **47/47 PASS**, backup taken (custom-recovered-20261221-162017.db), loss-proof re-echo OK (mobi KH5D-QF2B-JAM4, sara_test ETKM-2WHQ-RW29). Empty pre-recovery backup deleted; modes fixed; tree clean. NEW codes Telegram-delivered. Routine.
 
