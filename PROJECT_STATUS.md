@@ -163,9 +163,11 @@ Honest note on TTS quality: audio is real speech in all 8 languages and plays co
 
 ## Last Periodic Report
 
-2026-12-24 20:44 UTC — sent via Telegram (OK, 2 messages: codes + 8-section report). Content: no platform development (complete); resets #56/#57/#58 recovered via hardened one-call script (47/47 each); hygiene fix stable 13 consecutive rounds; codes re-delivered; owner action = save latest codes only; next = owner roadmap decision.
+2026-12-25 20:44 UTC — sent via Telegram (OK, 2 messages: codes + 8-section report). Content: no platform development (complete); resets #58/#59/#60/#61 recovered via hardened one-call script (47/47 each); hygiene fix stable 16 consecutive rounds; codes re-delivered; owner action = save latest codes only; next = owner roadmap decision.
 
 ## Last Report
+
+2026-12-26 (77) — PERIODIC REPORT + SANDBOX RESET #61 (report cron 04:43+08, 2026-12-26, ~4.4h after #60, standard rhythm): common variant (db empty with tables, .env → 1 key, backups wiped, 9 mode flips, server down); git d186cca = origin intact, AHEAD=0 (hygiene fix stable, 17th consecutive clean round). Hardened script run: env_restored keys=6, schema-ensure skipped, bootstraps OK, checkup **47/47 PASS**, backup taken (custom-recovered-20261225-204407.db), loss-proof re-echo OK (mobi B5XM-XHYJ-ADPD, sara_test ZH79-8DC9-VVD8). Empty pre-recovery backup deleted; modes fixed; tree clean. Codes + 8-section Persian report Telegram-delivered (2 messages OK). Routine.
 
 2026-12-26 (76) — SANDBOX RESET #60 (backup cron 00:19+08, 2026-12-26, ~18h after #59, standard rhythm): common variant (db empty with tables, .env → 1 key, backups wiped, 9 mode flips, server down); git aaa4464 = origin intact, AHEAD=0 (hygiene fix stable, 16th consecutive clean round). Hardened script run: env_restored keys=6, schema-ensure skipped, bootstraps OK, checkup **47/47 PASS**, backup taken (custom-recovered-20261225-162056.db), loss-proof re-echo OK (mobi TRHP-YQUS-258M, sara_test KBZ8-ZBW5-GJJP). Empty pre-recovery backup deleted; modes fixed; tree clean. NEW codes Telegram-delivered. Routine.
 
