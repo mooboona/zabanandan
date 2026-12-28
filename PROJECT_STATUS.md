@@ -163,9 +163,11 @@ Honest note on TTS quality: audio is real speech in all 8 languages and plays co
 
 ## Last Periodic Report
 
-2026-12-27 20:44 UTC — sent via Telegram (OK, 2 messages: codes + 8-section report). Content: no platform development (complete); resets #64/#65/#66/#67 recovered via hardened one-call script (47/47 each); hygiene fix stable 22 consecutive rounds; codes re-delivered; owner action = save latest codes only; next = owner roadmap decision.
+2026-12-28 20:44 UTC — sent via Telegram (OK, 2 messages: codes + 8-section report). Content: no platform development (complete); resets #67/#68/#69/#70 recovered via hardened one-call script (47/47 each; #69/#70 = new FS-rollback-only variant, env intact + stale server); hygiene fix stable 25 consecutive rounds; codes re-delivered; owner action = save latest codes only; next = owner roadmap decision.
 
 ## Last Report
+
+2026-12-29 (86) — PERIODIC REPORT + SANDBOX RESET #70 (report cron 04:43+08, 2026-12-29, ~4.4h after #69, standard rhythm): FS-rollback-only variant again (env intact 6 keys, stale server serving empty db, DIRTY=11 = 9 mode flips + 2 resurrected tmp scripts); git 4526e70 = origin intact, AHEAD=0 (hygiene fix stable, 26th consecutive clean round). Hardened script run: pkilled stale server, fresh dev OK, schema-ensure skipped, bootstraps OK, checkup **47/47 PASS**, backup taken (custom-recovered-20261228-204415.db), loss-proof re-echo OK (mobi HC2Y-JEA6-WB7K, sara_test KRZD-BDKY-9YQ5). Cleanup: empty pre-recovery backup deleted, stale tmp scripts removed, modes fixed; tree clean. Codes + 8-section Persian report Telegram-delivered (2 messages OK).
 
 2026-12-29 (85) — SANDBOX RESET #69 (backup cron 00:19+08, 2026-12-29, ~18h after #68, standard rhythm): NEW VARIANT — env intact (6 keys, no restore needed), stale dev process survived FS rollback and served empty db (users=0), DIRTY=11 = usual 9 mode flips + 2 stale untracked tmp scripts (scripts/tmp-a2-e2e.ts, scripts/tmp-validate-wave.ts) resurrected by rollback; git 938cf19 = origin intact, AHEAD=0 (hygiene fix stable, 25th consecutive clean round). Hardened script run: pkilled stale server, fresh dev OK, schema-ensure skipped, bootstraps OK, checkup **47/47 PASS**, backup taken (custom-recovered-20261228-162053.db), loss-proof re-echo OK (mobi XH92-XNU5-N2V4, sara_test Z4GV-3E8X-FNKG). Cleanup: empty pre-recovery backup deleted, stale tmp scripts removed, modes fixed; tree clean. NEW codes Telegram-delivered.
 
