@@ -20,6 +20,13 @@ git remote set-url origin "https://mooboona:${TOKEN}@github.com/mooboona/zabanan
 pkill -f 'next dev' 2>/dev/null; pkill -f 'next-server' 2>/dev/null; sleep 1
 SETUP=$(grep '^ADMIN_SETUP_KEY=' .env | cut -d= -f2)
 
+# 0b. Repair node_modules if a reset gutted it (reset #79: next/prisma/@prisma/client missing)
+if [ ! -x node_modules/.bin/next ] || [ ! -f node_modules/@prisma/client/index.js ]; then
+  echo "node_modules_incomplete -> bun install"
+  bun install >> dev.log 2>&1
+  echo "bun_install_done bin_next=$([ -x node_modules/.bin/next ] && echo ok || echo missing) prisma_client=$([ -f node_modules/@prisma/client/index.js ] && echo ok || echo missing)"
+fi
+
 # 1. Start dev server (dies at call end by design; boot hook restarts it next recycle)
 bun run dev > dev.log 2>&1 &
 DEVPID=$!
